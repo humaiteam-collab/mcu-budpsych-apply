@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ใบสมัครเข้าศึกษา หลักสูตรพุทธจิตวิทยา มจร</title>
+<meta name="description" content="สมัครเข้าศึกษาระดับบัณฑิตศึกษา สาขาวิชาพุทธจิตวิทยา มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย">
+<link rel="stylesheet" href="fonts/sarabun.css">
+<style>
+  :root{--red:#8b1a1a;--red2:#6d1212;--gold:#c9a227;--gold2:#f6edd0;--ink:#2b2420;--muted:#6f655c;--line:#e4dccd;--bg:#faf7f1;--ok:#1e7a46;--err:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Sarabun,system-ui,sans-serif;font-size:16px;color:var(--ink);background:var(--bg);line-height:1.6}
+  header{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;padding:28px 16px 22px;border-bottom:4px solid var(--gold)}
+  header .wrap{max-width:980px;margin:0 auto}
+  header h1{margin:0;font-size:1.55rem;font-weight:700}
+  header p{margin:4px 0 0;opacity:.9}
+  main{max-width:980px;margin:0 auto;padding:18px 14px 80px}
+  .notice{background:var(--gold2);border:1px solid var(--gold);border-radius:10px;padding:12px 16px;margin-bottom:16px}
+  .notice.err{background:#fdecea;border-color:#e6a49f}
+  nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:14px}
+  nav.toc a{white-space:nowrap;text-decoration:none;color:var(--red);font-size:.88rem;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:#fff}
+  nav.toc a.done{background:var(--red);color:#fff;border-color:var(--red)}
+  section.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px;margin-bottom:16px;scroll-margin-top:56px}
+  section.card h2{margin:0 0 4px;font-size:1.15rem;color:var(--red)}
+  section.card .hint{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:10px 12px;margin-bottom:10px}
+  .f{grid-column:span 4;display:flex;flex-direction:column}
+  .f.w2{grid-column:span 2}.f.w3{grid-column:span 3}.f.w6{grid-column:span 6}.f.w5{grid-column:span 5}.f.w8{grid-column:span 8}.f.w12{grid-column:span 12}
+  .sub{grid-column:span 12;font-weight:600;color:var(--red2);border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
+  label{font-size:.9rem;color:var(--muted);margin-bottom:3px}
+  label .req{color:var(--err)}
+  input,select,textarea{font:inherit;padding:8px 10px;border:1px solid #cfc5b3;border-radius:8px;background:#fff;color:var(--ink);width:100%}
+  textarea{min-height:70px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .invalid{border-color:var(--err)!important;background:#fff6f5}
+  .checks{display:flex;flex-wrap:wrap;gap:6px 18px}
+  .checks label{color:var(--ink);font-size:.95rem;display:flex;align-items:center;gap:6px;margin:0}
+  .checks input{width:auto}
+  .inline{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.95rem}
+  .inline input{width:auto}
+  .files{border:2px dashed var(--line);border-radius:10px;padding:12px;background:#fdfbf7}
+  .filelist{font-size:.88rem;color:var(--muted);margin-top:6px}
+  .photo-prev{width:110px;height:140px;object-fit:cover;border:1px solid var(--line);border-radius:6px;display:none;margin-top:8px}
+  .decl{background:var(--gold2);border-radius:10px;padding:12px 14px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+  button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 22px;cursor:pointer}
+  .btn-primary{background:var(--red);color:#fff}.btn-primary:hover{background:var(--red2)}
+  .btn-ghost{background:#fff;color:var(--red);border:1px solid var(--red)}
+  button:disabled{opacity:.55;cursor:progress}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  #result{display:none;text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:32px 18px}
+  #result .id{font-size:2.2rem;font-weight:700;color:var(--red);letter-spacing:2px;margin:6px 0}
+  #summary{display:none}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+  @media (max-width:720px){.f,.f.w2,.f.w3,.f.w6,.f.w8{grid-column:span 12}.f.w2.k,.f.w3.k{grid-column:span 6}}
+  @media print{
+    header,nav.toc,form,.notice,footer,.no-print{display:none!important}
+    body{background:#fff}#result{border:0;padding:0}
+    #summary{display:block!important;font-size:12px}
+    #summary table{width:100%;border-collapse:collapse}
+    #summary td{border:1px solid #bbb;padding:3px 6px;vertical-align:top}
+    #summary td:first-child{width:38%;color:#444}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>ใบสมัครเข้าศึกษาระดับบัณฑิตศึกษา สาขาวิชาพุทธจิตวิทยา</h1>
+  <p>มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย · ปีการศึกษา <span id="yr"></span></p>
+</div></header>
+
+<main>
+  <div id="topNotice"></div>
+  <nav class="toc" id="toc"></nav>
+
+  <form id="applyForm" novalidate autocomplete="on">
+    <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div id="sections"></div>
+
+    <section class="card" id="sec-files">
+      <h2>ไฟล์แนบ</h2>
+      <p class="hint">ขนาดรวมไม่เกิน <span id="maxMb"></span> MB · ไฟล์เก็บใน Google Drive ของหลักสูตร เปิดดูได้เฉพาะเจ้าหน้าที่</p>
+      <div class="grid">
+        <div class="f w6 files">
+          <label for="photo">รูปถ่ายหน้าตรง (JPG/PNG) <span class="req">*</span></label>
+          <input type="file" id="photo" accept="image/jpeg,image/png">
+          <img id="photoPrev" class="photo-prev" alt="ตัวอย่างรูปถ่าย">
+        </div>
+        <div class="f w6 files">
+          <label for="docs">เอกสารประกอบ (PDF/รูปภาพ) เช่น สำเนาบัตร, ใบแสดงผลการศึกษา, สลิปค่าสมัคร</label>
+          <input type="file" id="docs" accept="application/pdf,image/*" multiple>
+          <div class="filelist" id="docsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="sec-decl">
+      <h2>คำรับรอง</h2>
+      <div class="decl">
+        <label class="inline"><input type="checkbox" id="declaration">
+          <span>ข้าพเจ้าขอรับรองว่าข้อความข้างต้นเป็นความจริงทุกประการ หากปรากฏภายหลังว่าข้อความใดไม่เป็นความจริง ข้าพเจ้ายินยอมให้มหาวิทยาลัยตัดสิทธิ์การสมัครหรือการเป็นนิสิต และยินยอมให้หลักสูตรใช้ข้อมูลนี้เพื่อการรับสมัครและการศึกษาเท่านั้น <span class="req">*</span></span></label>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn-primary" id="submitBtn">ส่งใบสมัคร</button>
+        <button type="button" class="btn-ghost" id="clearBtn">ล้างข้อมูลที่กรอก</button>
+        <span id="status" style="color:var(--muted)"></span>
+      </div>
+      <p class="hint" style="margin-top:10px">ระบบบันทึกข้อมูลที่กรอกไว้ในเครื่องนี้อัตโนมัติ (ยกเว้นไฟล์แนบ) ปิดหน้าแล้วกลับมากรอกต่อได้</p>
+    </section>
+  </form>
+
+  <div id="result">
+    <p style="margin:0">ส่งใบสมัครเรียบร้อยแล้ว · เลขประจำตัวสอบของท่านคือ</p>
+    <div class="id" id="resId"></div>
+    <p>โปรดเก็บเลขนี้ไว้ ระบบส่งอีเมลยืนยันไปที่ <b id="resEmail"></b> แล้ว (ถ้าไม่พบ โปรดดูในกล่องจดหมายขยะ)</p>
+    <div class="actions no-print" style="justify-content:center">
+      <button class="btn-primary" onclick="window.print()">พิมพ์/บันทึกเป็น PDF</button>
+      <button class="btn-ghost" onclick="location.reload()">สมัครอีกครั้ง</button>
+    </div>
+    <div id="summary"></div>
+  </div>
+</main>
+<footer id="foot"></footer>
+
+<script src="config.js"></script>
+<script>
+(function(){
+'use strict';
+var C = window.APPLY_CONFIG || {};
+var DRAFT_KEY = 'mcu_budpsych_apply_draft_v1';
+var MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+var DAYS = []; for (var d=1; d<=31; d++) DAYS.push(String(d));
+var PROVINCES = 'กรุงเทพมหานคร กระบี่ กาญจนบุรี กาฬสินธุ์ กำแพงเพชร ขอนแก่น จันทบุรี ฉะเชิงเทรา ชลบุรี ชัยนาท ชัยภูมิ ชุมพร เชียงราย เชียงใหม่ ตรัง ตราด ตาก นครนายก นครปฐม นครพนม นครราชสีมา นครศรีธรรมราช นครสวรรค์ นนทบุรี นราธิวาส น่าน บึงกาฬ บุรีรัมย์ ปทุมธานี ประจวบคีรีขันธ์ ปราจีนบุรี ปัตตานี พระนครศรีอยุธยา พะเยา พังงา พัทลุง พิจิตร พิษณุโลก เพชรบุรี เพชรบูรณ์ แพร่ ภูเก็ต มหาสารคาม มุกดาหาร แม่ฮ่องสอน ยโสธร ยะลา ร้อยเอ็ด ระนอง ระยอง ราชบุรี ลพบุรี ลำปาง ลำพูน เลย ศรีสะเกษ สกลนคร สงขลา สตูล สมุทรปราการ สมุทรสงคราม สมุทรสาคร สระแก้ว สระบุรี สิงห์บุรี สุโขทัย สุพรรณบุรี สุราษฎร์ธานี สุรินทร์ หนองคาย หนองบัวลำภู อ่างทอง อำนาจเจริญ อุดรธานี อุตรดิตถ์ อุทัยธานี อุบลราชธานี'.split(' ');
+
+// ── สคีมาฟอร์ม: key ต้องตรงกับ COLUMNS ใน apps-script/Code.gs ──
+function F(k,label,o){o=o||{};o.k=k;o.label=label;return o;}
+function SUB(t){return {sub:t};}
+function addr(p, opts){
+  opts = opts || {};
+  var a = [
+    F(p+'no','บ้านเลขที่',{w:'w2 k'}), F(p+'moo','หมู่ที่',{w:'w2 k'}), F(p+'village','วัด/หมู่บ้าน',{w:'w8'}),
+    F(p+'soi','ซอย',{w:'w6'}), F(p+'road','ถนน',{w:'w6'}),
+    F(p+'subdistrict','ตำบล/แขวง',{w:'w3'}), F(p+'district','อำเภอ/เขต',{w:'w3'}),
+    F(p+'province','จังหวัด',{w:'w3',list:'provinces'}), F(p+'zip','รหัสไปรษณีย์',{w:'w3',inputmode:'numeric',maxlength:5}),
+    F(p+'phone','โทรศัพท์',{w:'w3',type:'tel',req:opts.reqContact}), F(p+'fax','แฟกซ์',{w:'w3'}),
+    F(p+'email','E-mail',{w:'w6',type:'email',req:opts.reqContact})
+  ];
+  return a;
+}
+var TITLE_TH = ['พระ','พระมหา','พระครู','สามเณร','แม่ชี','นาย','นาง','นางสาว'];
+var TITLE_EN = ['Phra','Phramaha','Phrakhru','Samanera','Mae Chee','Mr.','Mrs.','Miss','Ms.'];
+
+var SECTIONS = [
+  {id:'sec-apply', title:'แบบการสมัคร', fields:[
+    F('appType','แบบการสมัคร (ระดับ/หลักสูตร)',{w:'w12',sel:C.PROGRAMS||[],req:true})
+  ]},
+  {id:'sec-person', title:'ข้อมูลส่วนตัว', hint:'บรรพชิตกรอกฉายาในช่อง "ฉายา/นามสกุล"', fields:[
+    F('prefixTh','คำนำหน้า (ไทย)',{w:'w3',list:'titleTh',req:true}), F('firstNameTh','ชื่อ (ไทย)',{w:'w3',req:true}), F('lastNameTh','ฉายา/นามสกุล (ไทย)',{w:'w6',req:true}),
+    F('prefixEn','Title (EN)',{w:'w3',list:'titleEn'}), F('firstNameEn','First Name (EN)',{w:'w3'}), F('buddhistNameEn','Buddhist Name (EN)',{w:'w3'}), F('lastNameEn','Surname (EN)',{w:'w3'}),
+    F('idNumber','เลขบัตรประชาชน / หนังสือเดินทาง',{w:'w6',req:true,inputmode:'numeric'}), F('bloodType','หมู่เลือด',{w:'w2 k',sel:['A','B','AB','O','ไม่ทราบ']}),
+    F('religion','ศาสนา',{w:'w2 k',val:'พุทธ'}), F('occupation','อาชีพ',{w:'w2'}),
+    SUB('วันเกิด'),
+    F('dobDay','วันที่',{w:'w2 k',sel:DAYS,req:true}), F('dobMonth','เดือน',{w:'w3 k',sel:MONTHS,req:true}), F('dobYear','พ.ศ.',{w:'w2 k',inputmode:'numeric',maxlength:4,req:true,ph:'25xx'}),
+    F('age','อายุ (ปี)',{w:'w2 k',inputmode:'numeric'}), F('birthProvince','จังหวัดที่เกิด',{w:'w3',list:'provinces'}),
+    F('ethnicity','เชื้อชาติ',{w:'w3',val:'ไทย'}), F('nationality','สัญชาติ',{w:'w3',val:'ไทย'}),
+    F('height','ส่วนสูง (ซม.)',{w:'w3 k',inputmode:'numeric'}), F('weight','น้ำหนัก (กก.)',{w:'w3 k',inputmode:'numeric'})
+  ]},
+  {id:'sec-monk', title:'ข้อมูลบรรพชิต', hint:'เฉพาะพระภิกษุ/สามเณร — คฤหัสถ์ข้ามส่วนนี้ได้', fields:[
+    F('abbotTemple','เจ้าอาวาส / วัดที่สังกัด',{w:'w12'}),
+    F('ordDay','บรรพชา/อุปสมบท วันที่',{w:'w2 k',sel:DAYS}), F('ordMonth','เดือน',{w:'w3 k',sel:MONTHS}), F('ordYear','พ.ศ.',{w:'w2 k',inputmode:'numeric',maxlength:4}),
+    F('vassa','พรรษา',{w:'w2 k',inputmode:'numeric'}), F('sect','นิกาย',{w:'w3',sel:['มหานิกาย','ธรรมยุติกนิกาย','อื่น ๆ']})
+  ]},
+  {id:'sec-family', title:'ข้อมูลครอบครัว', fields:[
+    SUB('บิดา'),
+    F('fatherName','ชื่อบิดา',{w:'w3'}), F('fatherSurname','นามสกุล',{w:'w3'}), F('fatherOccupation','อาชีพ',{w:'w2'}), F('fatherIncome','รายได้/เดือน (บาท)',{w:'w2 k',inputmode:'numeric'}), F('fatherStatus','สถานภาพ',{w:'w2 k',sel:['มีชีวิตอยู่','ถึงแก่กรรม']}),
+    SUB('มารดา'),
+    F('motherName','ชื่อมารดา',{w:'w3'}), F('motherSurname','นามสกุล',{w:'w3'}), F('motherOccupation','อาชีพ',{w:'w2'}), F('motherIncome','รายได้/เดือน (บาท)',{w:'w2 k',inputmode:'numeric'}), F('motherStatus','สถานภาพ',{w:'w2 k',sel:['มีชีวิตอยู่','ถึงแก่กรรม']}),
+    SUB('ข้อมูลเพิ่มเติม'),
+    F('parentsStatus','สถานภาพบิดา-มารดา',{w:'w3',sel:['อยู่ด้วยกัน','แยกกันอยู่','หย่าร้าง','บิดาหรือมารดาถึงแก่กรรม','อื่น ๆ']}),
+    F('siblingsCount','จำนวนพี่น้อง (รวมตนเอง)',{w:'w3 k',inputmode:'numeric'}), F('childNo','เป็นบุตรคนที่',{w:'w3 k',inputmode:'numeric'}), F('siblingsStudying','พี่น้องที่กำลังศึกษา (คน)',{w:'w3 k',inputmode:'numeric'}),
+    F('talents','ความถนัด/ความสนใจพิเศษ',{w:'w8'}), F('disability','ความพิการ',{w:'w4',list:'disab',val:'ไม่มี'})
+  ]},
+  {id:'sec-addr', title:'ที่อยู่', fields:[].concat(
+    [SUB('ที่อยู่ตามทะเบียนบ้าน')], addr('reg_'),
+    [SUB('ที่อยู่ปัจจุบัน (ที่ติดต่อได้)'), {html:'<label class="inline"><input type="checkbox" id="sameAddr"> ใช้ที่อยู่เดียวกับทะเบียนบ้าน</label>'}],
+    addr('cur_',{reqContact:true})
+  )},
+  {id:'sec-ref', title:'บุคคลอ้างอิง / ผู้ติดต่อได้กรณีฉุกเฉิน', fields:[].concat([
+    F('ref_name','ชื่อ-นามสกุล',{w:'w6'}), F('ref_relation','ความสัมพันธ์',{w:'w3'}), F('ref_age','อายุ',{w:'w3 k',inputmode:'numeric'}),
+    F('ref_occupation','อาชีพ',{w:'w6'}), F('ref_income','รายได้ต่อปี (บาท)',{w:'w6',inputmode:'numeric'})
+  ], addr('ref_'))},
+  {id:'sec-edu', title:'ประวัติการศึกษา', hint:'วุฒิที่ใช้สมัคร (ป.โท ใช้วุฒิ ป.ตรี · ป.เอก ใช้วุฒิ ป.โท)', fields:[
+    F('edu_degree','วุฒิที่ใช้สมัคร',{w:'w6',req:true,ph:'เช่น พุทธศาสตรบัณฑิต (พธ.บ.)'}), F('edu_institution','สถาบันการศึกษา',{w:'w6',req:true}),
+    F('edu_faculty','คณะ',{w:'w4'}), F('edu_department','ภาควิชา',{w:'w4'}), F('edu_major','สาขาวิชา',{w:'w4'}),
+    F('edu_gradDay','สำเร็จการศึกษา วันที่',{w:'w2 k',sel:DAYS}), F('edu_gradMonth','เดือน',{w:'w3 k',sel:MONTHS}), F('edu_gradYear','พ.ศ.',{w:'w2 k',inputmode:'numeric',maxlength:4}),
+    F('edu_docNo','เลขที่เอกสาร (ใบรับรอง/ใบปริญญา)',{w:'w5'}),
+    F('edu_gpa','เกรดเฉลี่ย (GPA)',{w:'w3 k',inputmode:'decimal'}), F('edu_cgpa','เกรดเฉลี่ยสะสม (CGPA)',{w:'w3 k',inputmode:'decimal'}), F('edu_credits','หน่วยกิตสะสม',{w:'w3 k',inputmode:'numeric'}),
+    SUB('ที่อยู่สถาบัน'),
+    F('edu_address','เลขที่/อาคาร',{w:'w6'}), F('edu_road','ถนน',{w:'w6'}),
+    F('edu_subdistrict','ตำบล/แขวง',{w:'w3'}), F('edu_district','อำเภอ/เขต',{w:'w3'}), F('edu_province','จังหวัด',{w:'w3',list:'provinces'}), F('edu_zip','รหัสไปรษณีย์',{w:'w3 k',inputmode:'numeric',maxlength:5}),
+    F('edu_phone','โทรศัพท์',{w:'w3'}), F('edu_fax','แฟกซ์',{w:'w3'})
+  ]},
+  {id:'sec-religious', title:'การศึกษาทางธรรม (ถ้ามี)', fields:[
+    SUB('นักธรรม / ธรรมศึกษา'),
+    F('dham_level','ชั้น',{w:'w4',sel:['นักธรรมชั้นตรี','นักธรรมชั้นโท','นักธรรมชั้นเอก','ธรรมศึกษาชั้นตรี','ธรรมศึกษาชั้นโท','ธรรมศึกษาชั้นเอก']}),
+    F('dham_year','พ.ศ.',{w:'w2 k',inputmode:'numeric',maxlength:4}), F('dham_school','สำนักเรียน/คณะจังหวัด',{w:'w6'}),
+    F('dham_docNo','เลขที่เอกสาร',{w:'w4'}), F('dham_affil','สังกัด',{w:'w8'}),
+    F('dham_subdistrict','ตำบล/แขวง',{w:'w3'}), F('dham_district','อำเภอ/เขต',{w:'w3'}), F('dham_province','จังหวัด',{w:'w3',list:'provinces'}), F('dham_zip','รหัสไปรษณีย์',{w:'w3 k',inputmode:'numeric',maxlength:5}),
+    SUB('บาลี (เปรียญธรรม)'),
+    F('pali_level','เปรียญธรรม',{w:'w4',sel:['ประโยค 1-2','ป.ธ.3','ป.ธ.4','ป.ธ.5','ป.ธ.6','ป.ธ.7','ป.ธ.8','ป.ธ.9']}),
+    F('pali_year','ประโยค พ.ศ.',{w:'w2 k',inputmode:'numeric',maxlength:4}), F('pali_school','สำนักเรียน/คณะจังหวัด',{w:'w6'}),
+    F('pali_docNo','เลขที่เอกสาร',{w:'w4'}), F('pali_affil','สังกัด',{w:'w8'}),
+    F('pali_subdistrict','ตำบล/แขวง',{w:'w3'}), F('pali_district','อำเภอ/เขต',{w:'w3'}), F('pali_province','จังหวัด',{w:'w3',list:'provinces'}), F('pali_zip','รหัสไปรษณีย์',{w:'w3 k',inputmode:'numeric',maxlength:5})
+  ]},
+  {id:'sec-news', title:'ท่านทราบข่าวการรับสมัครจาก', fields:[
+    F('newsSource','',{w:'w12',checks:['เว็บไซต์ มจร','Facebook หลักสูตร','LINE','ศิษย์เก่า/รุ่นพี่','เพื่อน/ญาติ','อาจารย์/วัด','อื่น ๆ']})
+  ]}
+];
+
+// ── สร้างฟอร์ม ──
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fieldHtml(f){
+  if (f.sub) return '<div class="sub">'+esc(f.sub)+'</div>';
+  if (f.html) return '<div class="f w12">'+f.html+'</div>';
+  var cls = 'f ' + (f.w||'');
+  var lab = f.label ? '<label for="'+f.k+'">'+esc(f.label)+(f.req?' <span class="req">*</span>':'')+'</label>' : '';
+  var ctl;
+  if (f.sel) {
+    ctl = '<select id="'+f.k+'" name="'+f.k+'"'+(f.req?' required':'')+'><option value="">— เลือก —</option>'+
+      f.sel.map(function(o){return '<option>'+esc(o)+'</option>';}).join('')+'</select>';
+  } else if (f.checks) {
+    ctl = '<div class="checks" id="'+f.k+'">'+f.checks.map(function(o){
+      return '<label><input type="checkbox" name="'+f.k+'" value="'+esc(o)+'"> '+esc(o)+'</label>';}).join('')+
+      '<label>ระบุ <input type="text" name="'+f.k+'_other" style="width:180px"></label></div>';
+  } else {
+    ctl = '<input id="'+f.k+'" name="'+f.k+'" type="'+(f.type||'text')+'"'+
+      (f.req?' required':'')+(f.list?' list="'+f.list+'"':'')+(f.inputmode?' inputmode="'+f.inputmode+'"':'')+
+      (f.maxlength?' maxlength="'+f.maxlength+'"':'')+(f.ph?' placeholder="'+esc(f.ph)+'"':'')+
+      (f.val?' value="'+esc(f.val)+'"':'')+'>';
+  }
+  return '<div class="'+cls+'">'+lab+ctl+'</div>';
+}
+function dl(id, arr){return '<datalist id="'+id+'">'+arr.map(function(o){return '<option value="'+esc(o)+'">';}).join('')+'</datalist>';}
+
+var $ = function(id){return document.getElementById(id);};
+var form = $('applyForm');
+$('yr').textContent = C.ACADEMIC_YEAR || '';
+$('maxMb').textContent = C.MAX_TOTAL_MB || 15;
+$('foot').textContent = C.CONTACT || '';
+$('sections').innerHTML = SECTIONS.map(function(s){
+  return '<section class="card" id="'+s.id+'"><h2>'+esc(s.title)+'</h2>'+(s.hint?'<p class="hint">'+esc(s.hint)+'</p>':'')+
+    '<div class="grid">'+s.fields.map(fieldHtml).join('')+'</div></section>';
+}).join('') + dl('provinces',PROVINCES) + dl('titleTh',TITLE_TH) + dl('titleEn',TITLE_EN) + dl('disab',['ไม่มี','มี (โปรดระบุ)']);
+var tocItems = SECTIONS.concat([{id:'sec-files',title:'ไฟล์แนบ'},{id:'sec-decl',title:'คำรับรอง'}]);
+$('toc').innerHTML = tocItems.map(function(s,i){return '<a href="#'+s.id+'">'+(i+1)+'. '+esc(s.title)+'</a>';}).join('');
+
+if (!C.OPEN) {
+  $('topNotice').innerHTML = '<div class="notice">ขณะนี้ปิดรับสมัคร โปรดติดตามประกาศของหลักสูตร</div>';
+  form.style.display='none'; $('toc').style.display='none';
+} else if (!C.APPS_SCRIPT_URL) {
+  $('topNotice').innerHTML = '<div class="notice err">ระบบยังไม่ได้เชื่อมต่อฐานข้อมูล (ผู้ดูแลยังไม่ได้ตั้งค่า APPS_SCRIPT_URL ใน config.js) — กรอกข้อมูลไว้ได้ แต่ยังส่งไม่ได้</div>';
+}
+
+// ── ค่าที่อ่าน/เขียนในฟอร์ม ──
+var KEYS = []; SECTIONS.forEach(function(s){s.fields.forEach(function(f){ if (f.k) KEYS.push(f); });});
+function readFields(){
+  var o = {};
+  KEYS.forEach(function(f){
+    if (f.checks) {
+      var v = [].slice.call(form.querySelectorAll('input[name="'+f.k+'"]:checked')).map(function(x){return x.value;});
+      var other = form.elements[f.k+'_other'].value.trim(); if (other) v.push(other);
+      o[f.k] = v.join(', ');
+    } else o[f.k] = (form.elements[f.k].value||'').trim();
+  });
+  return o;
+}
+function writeFields(o){
+  KEYS.forEach(function(f){
+    if (!(f.k in o)) return;
+    if (f.checks) {
+      var vals = String(o[f.k]||'').split(', ');
+      [].forEach.call(form.querySelectorAll('input[name="'+f.k+'"]'), function(x){x.checked = vals.indexOf(x.value)>=0;});
+    } else form.elements[f.k].value = o[f.k];
+  });
+}
+
+// ── ร่างอัตโนมัติ ──
+function saveDraft(){ try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(readFields())); }catch(e){} }
+try { var dr = JSON.parse(localStorage.getItem(DRAFT_KEY)||'null'); if (dr) writeFields(dr); } catch(e){}
+var t; form.addEventListener('input', function(e){
+  if (e.target.classList) e.target.classList.remove('invalid');
+  clearTimeout(t); t = setTimeout(saveDraft, 400); updateToc();
+});
+$('clearBtn').onclick = function(){
+  if (!confirm('ล้างข้อมูลที่กรอกทั้งหมด?')) return;
+  try{localStorage.removeItem(DRAFT_KEY);}catch(e){} location.reload();
+};
+
+// ── คำนวณอายุ / พรรษา, ที่อยู่เดียวกัน ──
+function beNow(){ return new Date().getFullYear()+543; }
+form.elements.dobYear.addEventListener('change', function(){
+  var y = parseInt(this.value,10); if (y>2400 && !form.elements.age.value) form.elements.age.value = beNow()-y;
+});
+form.elements.ordYear.addEventListener('change', function(){
+  var y = parseInt(this.value,10); if (y>2400 && !form.elements.vassa.value) form.elements.vassa.value = Math.max(0, beNow()-y);
+});
+$('sameAddr').addEventListener('change', function(){
+  if (!this.checked) return;
+  ['no','moo','village','soi','road','subdistrict','district','province','zip','phone','fax','email'].forEach(function(s){
+    if (form.elements['reg_'+s].value) form.elements['cur_'+s].value = form.elements['reg_'+s].value;
+  });
+  saveDraft();
+});
+
+// ── ไฟล์แนบ ──
+var maxBytes = (C.MAX_TOTAL_MB||15)*1024*1024;
+function fmt(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.ceil(n/1024)+' KB';}
+$('photo').addEventListener('change', function(){
+  var f = this.files[0], img = $('photoPrev');
+  if (f) { img.src = URL.createObjectURL(f); img.style.display='block'; } else img.style.display='none';
+  this.classList.remove('invalid');
+});
+$('docs').addEventListener('change', function(){
+  $('docsList').innerHTML = [].map.call(this.files, function(f){return esc(f.name)+' ('+fmt(f.size)+')';}).join('<br>');
+});
+function readFile(file, kind){
+  return new Promise(function(res, rej){
+    var r = new FileReader();
+    r.onload = function(){ res({kind:kind, name:file.name, mime:file.type, data:String(r.result).split(',')[1]}); };
+    r.onerror = function(){ rej(new Error('อ่านไฟล์ '+file.name+' ไม่ได้')); };
+    r.readAsDataURL(file);
+  });
+}
+
+// ── ตรวจและส่ง ──
+function updateToc(){
+  var links = $('toc').querySelectorAll('a');
+  tocItems.forEach(function(s,i){
+    var req = (s.fields||[]).filter(function(f){return f.req;});
+    var done = req.length ? req.every(function(f){return (form.elements[f.k].value||'').trim();}) : false;
+    links[i].classList.toggle('done', done);
+  });
+}
+updateToc();
+
+function validate(fields){
+  var bad = [];
+  KEYS.forEach(function(f){ if (f.req && !fields[f.k]) bad.push(form.elements[f.k]); });
+  if (fields.cur_email && !/^\S+@\S+\.\S+$/.test(fields.cur_email)) bad.push(form.elements.cur_email);
+  if (fields.dobYear && !/^25\d\d$/.test(fields.dobYear)) bad.push(form.elements.dobYear);
+  if (fields.idNumber && /^\d+$/.test(fields.idNumber) && fields.idNumber.length!==13) bad.push(form.elements.idNumber);
+  if (!$('photo').files[0]) bad.push($('photo'));
+  if (!$('declaration').checked) bad.push($('declaration'));
+  bad.forEach(function(el){ el.classList.add('invalid'); });
+  return bad;
+}
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var fields = readFields();
+  var bad = validate(fields);
+  if (bad.length) {
+    $('status').textContent = 'กรุณากรอกช่องที่มีกรอบสีแดงให้ครบถ้วน ('+bad.length+' ช่อง)';
+    bad[0].scrollIntoView({behavior:'smooth',block:'center'}); bad[0].focus && bad[0].focus();
+    return;
+  }
+  if (!C.APPS_SCRIPT_URL) { $('status').textContent = 'ยังส่งไม่ได้: ระบบยังไม่ได้เชื่อมต่อฐานข้อมูล'; return; }
+  var files = [{f:$('photo').files[0],k:'photo'}].concat([].map.call($('docs').files,function(f){return {f:f,k:'doc'};}));
+  var total = files.reduce(function(s,x){return s+x.f.size;},0);
+  if (total > maxBytes) { $('status').textContent = 'ไฟล์แนบรวม '+fmt(total)+' เกินกำหนด '+(C.MAX_TOTAL_MB||15)+' MB'; return; }
+
+  fields.declaration = 'ยอมรับคำรับรอง ('+new Date().toLocaleString('th-TH')+')';
+  var btn = $('submitBtn'); btn.disabled = true; $('status').textContent = 'กำลังอัปโหลดและบันทึก… โปรดอย่าปิดหน้านี้';
+  Promise.all(files.map(function(x){return readFile(x.f,x.k);}))
+    .then(function(enc){
+      return fetch(C.APPS_SCRIPT_URL, {method:'POST', body: JSON.stringify({fields:fields, files:enc, website:form.elements.website.value})});
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if (!res.ok) throw new Error(res.error||'บันทึกไม่สำเร็จ');
+      try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
+      showResult(res.applicantId, fields);
+    })
+    .catch(function(err){
+      btn.disabled = false;
+      $('status').innerHTML = '<span style="color:var(--err)">ส่งไม่สำเร็จ: '+esc(err.message)+' — ข้อมูลที่กรอกยังอยู่ ลองส่งใหม่อีกครั้ง</span>';
+    });
+});
+
+function showResult(id, fields){
+  form.style.display='none'; $('toc').style.display='none'; $('topNotice').innerHTML='';
+  $('result').style.display='block'; $('resId').textContent = id; $('resEmail').textContent = fields.cur_email;
+  var rows = [['เลขประจำตัวสอบ', id]];
+  SECTIONS.forEach(function(s){ s.fields.forEach(function(f){ if (f.k && fields[f.k]) rows.push([f.label || s.title, fields[f.k]]); }); });
+  $('summary').innerHTML = '<h3>สรุปใบสมัคร — '+esc(fields.prefixTh+fields.firstNameTh+' '+fields.lastNameTh)+'</h3><table>'+
+    rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table>';
+  window.scrollTo(0,0);
+}
+})();
+</script>
+</body>
+</html>
