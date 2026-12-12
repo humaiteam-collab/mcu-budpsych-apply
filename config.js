@@ -1,19 +1,7 @@
-// ─── ตั้งค่าหน้าเว็บรับสมัคร (แก้ไฟล์นี้ไฟล์เดียวพอ) ───
-window.APPLY_CONFIG = {
-  // URL ของ Apps Script Web App ที่ deploy จาก apps-script/Code.gs (ลงท้ายด้วย /exec)
-  // ปล่อยว่างไว้ = หน้าเว็บเปิดได้แต่จะแจ้งว่า "ยังไม่เปิดรับสมัคร"
-  APPS_SCRIPT_URL: '',
-
-  ACADEMIC_YEAR: '2570',
-  OPEN: true, // false = ปิดรับสมัคร (แสดงประกาศแทนฟอร์ม)
-
-  // ตัวเลือก "แบบการสมัคร" — ข้อความต้องมีคำว่า "ปริญญาโท" หรือ "ปริญญาเอก" (ใช้ออกเลขประจำตัวสอบ)
-  PROGRAMS: [
-    'ปริญญาโท — พุทธศาสตรมหาบัณฑิต (พธ.ม.) สาขาวิชาพุทธจิตวิทยา',
-    'ปริญญาเอก — พุทธศาสตรดุษฎีบัณฑิต (พธ.ด.) สาขาวิชาพุทธจิตวิทยา'
-  ],
-
-  CONTACT: 'หลักสูตรพุทธจิตวิทยา บัณฑิตวิทยาลัย มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย',
-
-  MAX_TOTAL_MB: 15 // ขนาดไฟล์แนบรวมสูงสุด (Apps Script รับ request ได้ราว 50MB หลังเข้ารหัส base64)
+// ─── ตั้งค่าหน้าใบสมัคร (GitHub Pages) ───
+window.APP_CONFIG = {
+  // URL ของ Apps Script Web App (Deploy → Web app, Who has access: Anyone) — ลงท้ายด้วย /exec
+  // ต้องเป็นลิงก์แบบ https://script.google.com/macros/s/.../exec
+  // (ไม่ใช่แบบ /a/macros/mcu.ac.th/... ซึ่งบังคับล็อกอินบัญชี มจร)
+  API_URL: "https://script.google.com/macros/s/AKfycbz68eHKnN3_XKcYe8GI2TnMxn2uv9THeaIJFp8nOjsmuJuISXkZ9wz_5GtloDADqs1s7g/exec"
 };

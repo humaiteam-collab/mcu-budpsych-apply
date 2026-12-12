@@ -3,400 +3,1573 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ใบสมัครเข้าศึกษา หลักสูตรพุทธจิตวิทยา มจร</title>
-<meta name="description" content="สมัครเข้าศึกษาระดับบัณฑิตศึกษา สาขาวิชาพุทธจิตวิทยา มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย">
+<title>ใบสมัครนิสิต ระดับปริญญาโท-เอก สาขาวิชาพุทธจิตวิทยา | Graduate Admission Form</title>
+<meta name="description" content="ใบสมัครเข้าศึกษาระดับปริญญาโท-เอก สาขาวิชาพุทธจิตวิทยา มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย / Buddhist Psychology M.A. & Ph.D. application, MCU">
 <link rel="stylesheet" href="fonts/sarabun.css">
 <style>
-  :root{--red:#8b1a1a;--red2:#6d1212;--gold:#c9a227;--gold2:#f6edd0;--ink:#2b2420;--muted:#6f655c;--line:#e4dccd;--bg:#faf7f1;--ok:#1e7a46;--err:#b3261e}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:Sarabun,system-ui,sans-serif;font-size:16px;color:var(--ink);background:var(--bg);line-height:1.6}
-  header{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;padding:28px 16px 22px;border-bottom:4px solid var(--gold)}
-  header .wrap{max-width:980px;margin:0 auto}
-  header h1{margin:0;font-size:1.55rem;font-weight:700}
-  header p{margin:4px 0 0;opacity:.9}
-  main{max-width:980px;margin:0 auto;padding:18px 14px 80px}
-  .notice{background:var(--gold2);border:1px solid var(--gold);border-radius:10px;padding:12px 16px;margin-bottom:16px}
-  .notice.err{background:#fdecea;border-color:#e6a49f}
-  nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:14px}
-  nav.toc a{white-space:nowrap;text-decoration:none;color:var(--red);font-size:.88rem;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:#fff}
-  nav.toc a.done{background:var(--red);color:#fff;border-color:var(--red)}
-  section.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px;margin-bottom:16px;scroll-margin-top:56px}
-  section.card h2{margin:0 0 4px;font-size:1.15rem;color:var(--red)}
-  section.card .hint{margin:0 0 12px;color:var(--muted);font-size:.9rem}
-  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:10px 12px;margin-bottom:10px}
-  .f{grid-column:span 4;display:flex;flex-direction:column}
-  .f.w2{grid-column:span 2}.f.w3{grid-column:span 3}.f.w6{grid-column:span 6}.f.w5{grid-column:span 5}.f.w8{grid-column:span 8}.f.w12{grid-column:span 12}
-  .sub{grid-column:span 12;font-weight:600;color:var(--red2);border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
-  label{font-size:.9rem;color:var(--muted);margin-bottom:3px}
-  label .req{color:var(--err)}
-  input,select,textarea{font:inherit;padding:8px 10px;border:1px solid #cfc5b3;border-radius:8px;background:#fff;color:var(--ink);width:100%}
-  textarea{min-height:70px;resize:vertical}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
-  .invalid{border-color:var(--err)!important;background:#fff6f5}
-  .checks{display:flex;flex-wrap:wrap;gap:6px 18px}
-  .checks label{color:var(--ink);font-size:.95rem;display:flex;align-items:center;gap:6px;margin:0}
-  .checks input{width:auto}
-  .inline{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.95rem}
-  .inline input{width:auto}
-  .files{border:2px dashed var(--line);border-radius:10px;padding:12px;background:#fdfbf7}
-  .filelist{font-size:.88rem;color:var(--muted);margin-top:6px}
-  .photo-prev{width:110px;height:140px;object-fit:cover;border:1px solid var(--line);border-radius:6px;display:none;margin-top:8px}
-  .decl{background:var(--gold2);border-radius:10px;padding:12px 14px}
-  .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
-  button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 22px;cursor:pointer}
-  .btn-primary{background:var(--red);color:#fff}.btn-primary:hover{background:var(--red2)}
-  .btn-ghost{background:#fff;color:var(--red);border:1px solid var(--red)}
-  button:disabled{opacity:.55;cursor:progress}
-  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  #result{display:none;text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:32px 18px}
-  #result .id{font-size:2.2rem;font-weight:700;color:var(--red);letter-spacing:2px;margin:6px 0}
-  #summary{display:none}
-  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
-  @media (max-width:720px){.f,.f.w2,.f.w3,.f.w6,.f.w8{grid-column:span 12}.f.w2.k,.f.w3.k{grid-column:span 6}}
-  @media print{
-    header,nav.toc,form,.notice,footer,.no-print{display:none!important}
-    body{background:#fff}#result{border:0;padding:0}
-    #summary{display:block!important;font-size:12px}
-    #summary table{width:100%;border-collapse:collapse}
-    #summary td{border:1px solid #bbb;padding:3px 6px;vertical-align:top}
-    #summary td:first-child{width:38%;color:#444}
-  }
+:root{
+  --g-50:#f3faf5; --g-100:#e4f3e9; --g-200:#c9e7d5; --g-300:#a5d6b9;
+  --g-400:#74bd94; --g-500:#4aa374; --g-600:#2f8b5c; --g-700:#25714a;
+  --g-800:#1d5a3b; --ink:#20302a; --muted:#6b7f74; --line:#d9e8df;
+  --bg:#f6fbf7; --card:#ffffff; --danger:#c0483c; --radius:14px;
+  --shadow:0 1px 2px rgba(31,90,59,.05), 0 8px 24px rgba(31,90,59,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Sarabun','Leelawadee UI','Tahoma',sans-serif;
+  background:linear-gradient(180deg,var(--g-50) 0%, var(--bg) 320px);
+  color:var(--ink); font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--g-700)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 80px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(246,251,247,.9);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brandmini{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--g-800);margin-right:auto}
+.brandmini img{width:30px;height:30px;object-fit:contain}
+.btn{
+  border:1px solid var(--g-300);background:#fff;color:var(--g-800);
+  padding:8px 14px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:500;
+  cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px;
+}
+.btn:hover{background:var(--g-100);border-color:var(--g-400)}
+.btn.primary{background:var(--g-700);border-color:var(--g-700);color:#fff}
+.btn.primary:hover{background:var(--g-800)}
+.btn.ghost{border-color:var(--line);color:var(--muted)}
+.btn.danger{border-color:#e6bdb8;color:var(--danger)}
+.btn.danger:hover{background:#fdf3f2}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn:disabled{opacity:.55;cursor:progress}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--g-100);color:var(--g-800);border:1px solid var(--g-200)}
+.pill.on{background:#fff3cd;border-color:#f0dda0;color:#7a5c00}
+
+/* ---------- header card ---------- */
+.hero{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow);margin-top:22px;padding:28px 30px;position:relative;overflow:hidden;
+}
+.hero:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;
+  background:linear-gradient(90deg,var(--g-300),var(--g-600),var(--g-300))}
+.hero-grid{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.logo-box{
+  width:104px;height:104px;border-radius:18px;border:1.5px dashed var(--g-300);
+  background:var(--g-50);display:flex;align-items:center;justify-content:center;
+  overflow:hidden;flex:none;position:relative;cursor:pointer;
+}
+.logo-box img{width:100%;height:100%;object-fit:contain}
+.logo-box span{font-size:12px;color:var(--muted);text-align:center;padding:6px}
+.hero-txt{flex:1;min-width:260px}
+.hero-txt h1{margin:0 0 2px;font-size:26px;font-weight:700;color:var(--g-800);line-height:1.35}
+.hero-txt h2{margin:0 0 6px;font-size:17px;font-weight:500;color:var(--g-700)}
+.hero-txt .sub{color:var(--muted);font-size:14px;margin:0}
+.hero-note{
+  margin-top:16px;background:var(--g-50);border:1px solid var(--g-200);
+  border-radius:12px;padding:10px 14px;font-size:14px;color:var(--g-800)
+}
+.photo-slot{
+  width:118px;flex:none;text-align:center
+}
+.photo-frame{
+  width:118px;height:150px;border:1.5px dashed var(--g-300);border-radius:12px;background:var(--g-50);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;position:relative
+}
+.photo-frame img{width:100%;height:100%;object-fit:cover}
+.photo-frame span{font-size:12px;color:var(--muted);padding:8px;text-align:center}
+.photo-slot .cap{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* ---------- program description ---------- */
+.desc-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);margin-top:18px;padding:20px 24px
+}
+.desc-card h3{margin:0 0 4px;font-size:17px;color:var(--g-800)}
+.desc-body{font-size:14.5px;color:#33463c}
+.desc-body:empty:before{content:"— ยังไม่มีรายละเอียดหลักสูตร (แอดมินเพิ่มได้) / No program details yet —";color:var(--muted)}
+/* program details blocks */
+.prog{display:grid;gap:15px;margin-top:10px}
+.prog h4{margin:0 0 6px;font-size:15.5px;color:var(--g-800)}
+.prog h4 small{font-weight:400;color:var(--muted);font-size:12.5px}
+.prog .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}
+.prog .card{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:var(--g-50)}
+.prog .card b{display:block;color:var(--g-800);font-size:14px;margin-bottom:2px}
+.prog .card span,.prog .card small{font-size:12.8px;color:var(--muted);line-height:1.5}
+.prog ul{margin:4px 0 0;padding-left:19px;font-size:14px}
+.prog ul li{margin-bottom:2px}
+.prog .chips{display:flex;flex-wrap:wrap;gap:8px}
+.prog .chip{background:#fff;border:1px solid var(--g-200);border-radius:999px;padding:5px 13px;font-size:13px;color:var(--g-800)}
+.prog table{width:100%;border-collapse:collapse;font-size:13.4px;margin-top:6px}
+.prog th,.prog td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+.prog th{background:var(--g-100);color:var(--g-800);font-weight:600}
+.prog td.n{text-align:right;font-variant-numeric:tabular-nums}
+.prog tr.tot td{background:var(--g-50);font-weight:700;color:var(--g-800)}
+.prog .hl{background:linear-gradient(100deg,var(--g-100),#fffdf3);border:1px solid var(--g-200);border-radius:14px;padding:13px 16px}
+.prog .split{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.prog .lead{font-size:15px;color:var(--g-800);font-weight:500;margin:0}
+@media(max-width:720px){.prog .split{grid-template-columns:1fr}.prog table{font-size:12.5px}}
+
+/* ---------- sections ---------- */
+.sec{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);margin-top:18px;overflow:hidden
+}
+.sec-head{
+  display:flex;align-items:center;gap:12px;padding:14px 22px;
+  background:linear-gradient(90deg,var(--g-100),#fff);border-bottom:1px solid var(--line)
+}
+.sec-no{
+  width:32px;height:32px;border-radius:10px;background:var(--g-600);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:600;flex:none;font-size:15px
+}
+.sec-head h3{margin:0;font-size:17px;font-weight:600;color:var(--g-800)}
+.sec-head .en{font-size:13px;color:var(--muted);font-weight:400}
+.sec-body{padding:20px 22px 22px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px 16px}
+.fld{grid-column:span 12;min-width:0}
+.f1{grid-column:span 1}.f2{grid-column:span 2}.f3{grid-column:span 3}.f4{grid-column:span 4}
+.f5{grid-column:span 5}.f6{grid-column:span 6}.f8{grid-column:span 8}.f9{grid-column:span 9}.f12{grid-column:span 12}
+label.lb{display:block;font-size:13.5px;font-weight:500;color:var(--g-800);margin-bottom:3px}
+label.lb .en{display:block;font-size:11.5px;color:var(--muted);font-weight:400;line-height:1.3}
+input[type=text],input[type=number],input[type=email],input[type=tel],input[type=date],select,textarea{
+  width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fdfffe;
+  font-family:inherit;font-size:14.5px;color:var(--ink);transition:.15s
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--g-400);box-shadow:0 0 0 3px var(--g-100);background:#fff
+}
+input[readonly]{background:#f5f7f6;color:var(--muted)}
+textarea{resize:vertical;min-height:88px}
+.id13{letter-spacing:6px;font-weight:600;text-align:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;padding:6px 0 2px}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:14px;cursor:pointer;
+  border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:#fdfffe;transition:.15s}
+.opt:hover{border-color:var(--g-300);background:var(--g-50)}
+.opt input{accent-color:var(--g-600);width:16px;height:16px;margin:0}
+.opt small{color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.fld-tools{display:none;gap:6px;margin-top:4px}
+body.admin .fld-tools{display:flex}
+
+/* ---------- files ---------- */
+.drop{
+  border:1.5px dashed var(--g-300);background:var(--g-50);border-radius:12px;padding:18px;
+  text-align:center;cursor:pointer;transition:.15s
+}
+.drop:hover{background:var(--g-100);border-color:var(--g-400)}
+.drop b{color:var(--g-800)}
+.filelist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.filelist li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fdfffe;font-size:14px}
+.filelist li img{width:38px;height:38px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.filelist li .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filelist li .sz{color:var(--muted);font-size:12.5px}
+
+/* ---------- sign ---------- */
+.sign-row{display:grid;grid-template-columns:repeat(12,1fr);gap:14px 16px;align-items:end}
+.certify{font-weight:600;color:var(--g-800);margin:0 0 14px;font-size:15.5px}
+.note-box{margin-top:18px;border-left:3px solid var(--g-400);background:var(--g-50);padding:10px 16px;border-radius:0 10px 10px 0;font-size:14px}
+.note-box b{color:var(--g-800)}
+
+/* ---------- action bar ---------- */
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.actions .btn{padding:11px 22px;font-size:15px}
+
+/* ---------- modal ---------- */
+.mask{position:fixed;inset:0;background:rgba(20,45,33,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.mask.show{display:flex}
+.modal{background:#fff;border-radius:18px;max-width:960px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.modal-head{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid var(--line);z-index:2}
+.modal-head h3{margin:0;font-size:18px;color:var(--g-800);flex:1}
+.modal-body{padding:20px 22px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--g-50);color:var(--g-800);font-weight:600;position:sticky;top:0}
+.tbl tr:hover td{background:var(--g-50)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+  background:var(--g-800);color:#fff;padding:11px 20px;border-radius:999px;font-size:14.5px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.2)
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- admin editable ---------- */
+body.admin .lbl[contenteditable="true"]{
+  outline:1px dashed var(--g-400);outline-offset:2px;border-radius:4px;background:#fffdf2
+}
+body.admin .sec-body{background:linear-gradient(#fffef8,#fff)}
+.adminbar{display:none;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;
+  background:#fffbe9;border:1px solid #f0e2b0;border-radius:12px;padding:10px 14px;font-size:14px}
+body.admin .adminbar{display:flex}
+.addfld{display:none;margin-top:12px}
+body.admin .addfld{display:inline-flex}
+
+/* ---------- print view (ใช้ได้ทั้งมือถือและคอมพิวเตอร์) ---------- */
+#printRoot{display:none}
+body.printview #printRoot{display:block}
+body.printview .wrap,body.printview .topbar{display:none!important}
+.pv-toolbar{position:sticky;top:0;z-index:10;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  background:var(--g-100);border-bottom:1px solid var(--g-200);padding:10px 14px}
+.pv-doc{max-width:820px;margin:0 auto;padding:22px 18px 60px;background:#fff}
+.pv-head{display:flex;gap:16px;align-items:flex-start;border-bottom:2px solid var(--g-600);padding-bottom:12px;margin-bottom:14px}
+.pv-head img.logo{width:64px;height:64px;object-fit:contain}
+.pv-head img.photo{width:76px;height:98px;object-fit:cover;border:1px solid var(--line);margin-left:auto}
+.pv-head h1{margin:0;font-size:19px;color:var(--g-800);line-height:1.35}
+.pv-head .sub{font-size:12.5px;color:var(--muted)}
+.pv-meta{font-size:12.5px;color:var(--muted);margin-top:4px}
+.pv-sec{break-inside:avoid;margin-bottom:14px}
+.pv-sec h3{margin:0 0 6px;font-size:14.5px;color:#fff;background:var(--g-600);padding:5px 10px;border-radius:6px}
+.pv-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.pv-tbl td{border-bottom:1px solid #e6efe9;padding:4px 8px;vertical-align:top}
+.pv-tbl td.k{width:38%;color:var(--muted)}
+.pv-tbl td.v{font-weight:500}
+.pv-sign{margin-top:26px;display:flex;gap:40px;flex-wrap:wrap;font-size:13px}
+.pv-sign img{max-width:170px;max-height:60px;display:block}
+.pv-line{border-bottom:1px dotted #666;min-width:210px;display:inline-block;height:20px;vertical-align:bottom}
+@media print{
+  .pv-toolbar{display:none!important}
+  .pv-doc{max-width:100%;padding:0}
+  body.printview #printRoot{display:block}
+}
+
+/* ---------- print ---------- */
+@media print{
+  body{background:#fff;font-size:12.5px}
+  .topbar,.actions,.adminbar,.addfld,.fld-tools,.drop,.hint,.mask,.toast,.noprint{display:none!important}
+  .wrap{max-width:100%;padding:0}
+  .hero,.sec,.desc-card{box-shadow:none;border-color:#bbb;break-inside:avoid;margin-top:10px}
+  .sec-head{background:#eee}
+  input,select,textarea{border:none;border-bottom:1px dotted #666;border-radius:0;background:transparent;padding:2px 4px}
+  .opt{border:none;padding:2px 6px}
+  @page{size:A4;margin:12mm}
+}
+@media (max-width:720px){
+  .f1,.f2,.f3,.f4,.f5,.f6,.f8,.f9{grid-column:span 12}
+  .hero{padding:20px}
+  .hero-txt h1{font-size:21px}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <h1>ใบสมัครเข้าศึกษาระดับบัณฑิตศึกษา สาขาวิชาพุทธจิตวิทยา</h1>
-  <p>มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย · ปีการศึกษา <span id="yr"></span></p>
-</div></header>
 
-<main>
-  <div id="topNotice"></div>
-  <nav class="toc" id="toc"></nav>
-
-  <form id="applyForm" novalidate autocomplete="on">
-    <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <div id="sections"></div>
-
-    <section class="card" id="sec-files">
-      <h2>ไฟล์แนบ</h2>
-      <p class="hint">ขนาดรวมไม่เกิน <span id="maxMb"></span> MB · ไฟล์เก็บใน Google Drive ของหลักสูตร เปิดดูได้เฉพาะเจ้าหน้าที่</p>
-      <div class="grid">
-        <div class="f w6 files">
-          <label for="photo">รูปถ่ายหน้าตรง (JPG/PNG) <span class="req">*</span></label>
-          <input type="file" id="photo" accept="image/jpeg,image/png">
-          <img id="photoPrev" class="photo-prev" alt="ตัวอย่างรูปถ่าย">
-        </div>
-        <div class="f w6 files">
-          <label for="docs">เอกสารประกอบ (PDF/รูปภาพ) เช่น สำเนาบัตร, ใบแสดงผลการศึกษา, สลิปค่าสมัคร</label>
-          <input type="file" id="docs" accept="application/pdf,image/*" multiple>
-          <div class="filelist" id="docsList"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="card" id="sec-decl">
-      <h2>คำรับรอง</h2>
-      <div class="decl">
-        <label class="inline"><input type="checkbox" id="declaration">
-          <span>ข้าพเจ้าขอรับรองว่าข้อความข้างต้นเป็นความจริงทุกประการ หากปรากฏภายหลังว่าข้อความใดไม่เป็นความจริง ข้าพเจ้ายินยอมให้มหาวิทยาลัยตัดสิทธิ์การสมัครหรือการเป็นนิสิต และยินยอมให้หลักสูตรใช้ข้อมูลนี้เพื่อการรับสมัครและการศึกษาเท่านั้น <span class="req">*</span></span></label>
-      </div>
-      <div class="actions">
-        <button type="submit" class="btn-primary" id="submitBtn">ส่งใบสมัคร</button>
-        <button type="button" class="btn-ghost" id="clearBtn">ล้างข้อมูลที่กรอก</button>
-        <span id="status" style="color:var(--muted)"></span>
-      </div>
-      <p class="hint" style="margin-top:10px">ระบบบันทึกข้อมูลที่กรอกไว้ในเครื่องนี้อัตโนมัติ (ยกเว้นไฟล์แนบ) ปิดหน้าแล้วกลับมากรอกต่อได้</p>
-    </section>
-  </form>
-
-  <div id="result">
-    <p style="margin:0">ส่งใบสมัครเรียบร้อยแล้ว · เลขประจำตัวสอบของท่านคือ</p>
-    <div class="id" id="resId"></div>
-    <p>โปรดเก็บเลขนี้ไว้ ระบบส่งอีเมลยืนยันไปที่ <b id="resEmail"></b> แล้ว (ถ้าไม่พบ โปรดดูในกล่องจดหมายขยะ)</p>
-    <div class="actions no-print" style="justify-content:center">
-      <button class="btn-primary" onclick="window.print()">พิมพ์/บันทึกเป็น PDF</button>
-      <button class="btn-ghost" onclick="location.reload()">สมัครอีกครั้ง</button>
-    </div>
-    <div id="summary"></div>
+<div class="topbar noprint">
+  <div class="topbar-in">
+    <div class="brandmini"><img id="miniLogo" alt=""><span id="miniTitle">ระบบรับสมัครนิสิต</span></div>
+    <span class="pill" id="modePill">โหมดผู้สมัคร / Applicant</span>
+    <button class="btn sm" id="btnLang">TH / EN</button>
+    <button class="btn sm" id="btnAdmin">🔐 แอดมิน / Admin</button>
   </div>
-</main>
-<footer id="foot"></footer>
+</div>
+
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="logo-box" id="logoBox" title="คลิกเพื่ออัปโหลดโลโก้ (แอดมิน)">
+          <img id="logoImg" alt="" style="display:none">
+          <span id="logoPh">อัปโหลด<br>โลโก้<br><small>Logo</small></span>
+        </div>
+        <input type="file" id="logoInput" accept="image/*" hidden>
+        <div class="fld-tools" style="justify-content:center;margin-top:6px">
+          <button class="btn sm" data-act="logo-up">เปลี่ยน</button>
+          <button class="btn sm danger" data-act="logo-del">ลบ</button>
+        </div>
+      </div>
+
+      <div class="hero-txt">
+        <h1><span class="lbl" data-lbl="txt.title1">ใบสมัครเรียน หลักสูตรบัณฑิตศึกษา</span></h1>
+        <h2><span class="lbl" data-lbl="txt.title2">สาขาวิชาพุทธจิตวิทยา ระดับปริญญาโท – ปริญญาเอก</span></h2>
+        <p class="sub"><span class="lbl" data-lbl="txt.title3">ภาควิชาจิตวิทยา คณะมนุษยศาสตร์ มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย</span></p>
+        <p class="sub"><span class="lbl" data-lbl="txt.title3en">Department of Psychology, Faculty of Humanities, Mahachulalongkornrajavidyalaya University</span></p>
+        <div class="hero-note">
+          <span class="lbl" data-lbl="txt.form-type">แบบ ๑.๑ สำหรับผู้จบสายตรง&nbsp;&nbsp;•&nbsp;&nbsp;แบบ ๒.๑ สำหรับผู้จบไม่ตรงสาย</span>
+          <div style="font-size:12.5px;color:var(--muted)"><span class="lbl" data-lbl="txt.form-type-en">Form 1.1 for direct-field graduates • Form 2.1 for non-direct-field graduates</span></div>
+        </div>
+      </div>
+
+      <div class="photo-slot">
+        <div class="photo-frame" id="photoBox" title="อัปโหลดรูปถ่าย">
+          <img id="photoImg" alt="" style="display:none">
+          <span id="photoPh">คลิกเพื่อ<br>อัปโหลด<br>รูปถ่าย</span>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" hidden>
+        <div class="cap"><span class="lbl" data-lbl="txt.photo">รูปถ่าย ๑ นิ้ว</span><br><small>Photo 1 inch</small></div>
+      </div>
+    </div>
+
+    <div class="adminbar noprint">
+      <b>โหมดแอดมิน:</b>
+      <button class="btn sm" id="btnEditLabels">✏️ แก้ไขข้อความทุกช่อง</button>
+      <button class="btn sm" id="btnSubs">📋 ใบสมัครในเครื่องนี้ (<span id="subCount">0</span>)</button>
+      <button class="btn sm" id="btnApi">🔗 เชื่อมต่อ Google Sheets</button>
+      <button class="btn sm" id="btnSync">☁️ ซิงก์ใบที่ค้าง</button>
+      <button class="btn sm" id="btnShare">🔗 ลิงก์แชร์ให้ผู้สมัคร</button>
+      <span id="cfgStat" style="font-size:12.5px;color:var(--muted)"></span>
+      <button class="btn sm" id="btnExportAll">⬇️ ส่งออก JSON</button>
+      <button class="btn sm" id="btnExportCsv">⬇️ ส่งออก CSV</button>
+      <button class="btn sm" id="btnImport">⬆️ นำเข้า JSON</button>
+      <button class="btn sm danger" id="btnResetLabels">↺ คืนค่าข้อความเดิม</button>
+      <button class="btn sm ghost" id="btnLogout">ออกจากโหมดแอดมิน</button>
+      <input type="file" id="importInput" accept="application/json" hidden>
+    </div>
+  </div>
+
+  <!-- ================= PROGRAM DESCRIPTION ================= -->
+  <div class="desc-card noprint">
+    <h3 style="display:flex;align-items:center;gap:10px">
+      <span class="lbl" data-lbl="txt.desc-h">รายละเอียดหลักสูตร / Program Details</span>
+      <button type="button" class="btn sm" id="btnToggleDesc" style="margin-left:auto;font-weight:400">ย่อ / Collapse</button>
+    </h3>
+    <div class="desc-body" id="descTh"></div>
+    <div class="desc-body" id="descEn" style="border-top:1px dashed var(--line);margin-top:14px;padding-top:8px"></div>
+    <div class="fld-tools noprint" style="margin-top:10px">
+      <button class="btn sm" id="btnEditDesc">✏️ แก้ไขรายละเอียดหลักสูตร (ไทย/English)</button>
+    </div>
+  </div>
+
+  <!-- ================= FORM ================= -->
+  <form id="formRoot" autocomplete="off"></form>
+
+  <!-- ================= CERTIFY / SIGN ================= -->
+  <div class="sec" id="signSec">
+    <div class="sec-head">
+      <div class="sec-no">✓</div>
+      <div><h3><span class="lbl" data-lbl="txt.sign-h">การรับรองและลงชื่อ</span></h3>
+        <div class="en"><span class="lbl" data-lbl="txt.sign-h-en">Certification &amp; Signature</span></div></div>
+    </div>
+    <div class="sec-body">
+      <p class="certify"><span class="lbl" data-lbl="txt.certify">ขอรับรองว่าข้อความดังกล่าวข้างต้นเป็นความจริงทุกประการ</span><br>
+        <small style="font-weight:400;color:var(--muted)"><span class="lbl" data-lbl="txt.certify-en">I hereby certify that all statements above are true and correct.</span></small></p>
+      <div class="sign-row">
+        <div class="fld f6">
+          <label class="lb"><span class="lbl" data-lbl="f.sign_name.th">ลงชื่อผู้สมัคร</span><span class="en lbl" data-lbl="f.sign_name.en">Applicant's signature (typed name)</span></label>
+          <input type="text" data-k="sign_name">
+        </div>
+        <div class="fld f6">
+          <label class="lb"><span class="lbl" data-lbl="f.sign_paren.th">( ชื่อ-นามสกุล ตัวบรรจง )</span><span class="en lbl" data-lbl="f.sign_paren.en">( Full name in block letters )</span></label>
+          <input type="text" data-k="sign_paren">
+        </div>
+        <div class="fld f4">
+          <label class="lb"><span class="lbl" data-lbl="f.sign_day.th">วันที่</span><span class="en lbl" data-lbl="f.sign_day.en">Day</span></label>
+          <input type="text" data-k="sign_day">
+        </div>
+        <div class="fld f4">
+          <label class="lb"><span class="lbl" data-lbl="f.sign_month.th">เดือน</span><span class="en lbl" data-lbl="f.sign_month.en">Month</span></label>
+          <input type="text" data-k="sign_month">
+        </div>
+        <div class="fld f4">
+          <label class="lb"><span class="lbl" data-lbl="f.sign_year.th">พ.ศ.</span><span class="en lbl" data-lbl="f.sign_year.en">Year (B.E.)</span></label>
+          <input type="text" data-k="sign_year">
+        </div>
+        <div class="fld f12">
+          <label class="lb"><span class="lbl" data-lbl="f.sign_img.th">อัปโหลดลายเซ็น (ถ้ามี)</span><span class="en lbl" data-lbl="f.sign_img.en">Upload signature image (optional)</span></label>
+          <div class="drop" id="signDrop"><b>คลิกเพื่ออัปโหลดลายเซ็น</b> / Click to upload signature</div>
+          <input type="file" id="signInput" accept="image/*" hidden>
+          <ul class="filelist" id="signList"></ul>
+        </div>
+      </div>
+      <div class="note-box">
+        <b><span class="lbl" data-lbl="txt.note-h">หมายเหตุ</span></b>
+        <span class="lbl" data-lbl="txt.note">เขียนด้วยตัวบรรจง (ถ้ามีการเปลี่ยนชื่อ-สกุลให้แนบใบสำคัญนั้นด้วย)</span><br>
+        <small style="color:var(--muted)"><span class="lbl" data-lbl="txt.note-en">Note: Please write in block letters. If your name has been changed, please attach the official certificate.</span></small>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions noprint">
+    <button type="button" class="btn primary" id="btnSubmit">✅ ส่งใบสมัคร / Submit</button>
+    <button type="button" class="btn" id="btnSaveDraft">💾 บันทึกร่าง / Save draft</button>
+    <button type="button" class="btn" id="btnPrint">🖨️ พิมพ์ / PDF</button>
+    <button type="button" class="btn" id="btnExportOne">⬇️ ดาวน์โหลดข้อมูล (JSON)</button>
+    <button type="button" class="btn ghost" id="btnClear">🧹 ล้างฟอร์ม / Clear</button>
+  </div>
+</div>
+
+<div id="printRoot"></div>
+
+<!-- ============ modal ============ -->
+<div class="mask" id="mask">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="mTitle">หัวข้อ</h3>
+      <button class="btn sm ghost" id="mClose">ปิด ✕</button>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script src="config.js"></script>
 <script>
-(function(){
-'use strict';
-var C = window.APPLY_CONFIG || {};
-var DRAFT_KEY = 'mcu_budpsych_apply_draft_v1';
-var MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
-var DAYS = []; for (var d=1; d<=31; d++) DAYS.push(String(d));
-var PROVINCES = 'กรุงเทพมหานคร กระบี่ กาญจนบุรี กาฬสินธุ์ กำแพงเพชร ขอนแก่น จันทบุรี ฉะเชิงเทรา ชลบุรี ชัยนาท ชัยภูมิ ชุมพร เชียงราย เชียงใหม่ ตรัง ตราด ตาก นครนายก นครปฐม นครพนม นครราชสีมา นครศรีธรรมราช นครสวรรค์ นนทบุรี นราธิวาส น่าน บึงกาฬ บุรีรัมย์ ปทุมธานี ประจวบคีรีขันธ์ ปราจีนบุรี ปัตตานี พระนครศรีอยุธยา พะเยา พังงา พัทลุง พิจิตร พิษณุโลก เพชรบุรี เพชรบูรณ์ แพร่ ภูเก็ต มหาสารคาม มุกดาหาร แม่ฮ่องสอน ยโสธร ยะลา ร้อยเอ็ด ระนอง ระยอง ราชบุรี ลพบุรี ลำปาง ลำพูน เลย ศรีสะเกษ สกลนคร สงขลา สตูล สมุทรปราการ สมุทรสงคราม สมุทรสาคร สระแก้ว สระบุรี สิงห์บุรี สุโขทัย สุพรรณบุรี สุราษฎร์ธานี สุรินทร์ หนองคาย หนองบัวลำภู อ่างทอง อำนาจเจริญ อุดรธานี อุตรดิตถ์ อุทัยธานี อุบลราชธานี'.split(' ');
+/* =========================================================
+   ระบบรับสมัครนิสิต — MCU Graduate Admission System
+   หน้าเว็บนี้อยู่บน GitHub Pages · ส่งใบสมัครไปที่ Google Apps Script (config.js → API_URL)
+   รหัสแอดมินไม่อยู่ในโค้ด — ตรวจกับเซิร์ฟเวอร์ (Script Properties: ADMIN_KEY)
+   ========================================================= */
+const K = { cfg:"mcu_admit_cfg_v1", subs:"mcu_admit_subs_v1", draft:"mcu_admit_draft_v1" };
 
-// ── สคีมาฟอร์ม: key ต้องตรงกับ COLUMNS ใน apps-script/Code.gs ──
-function F(k,label,o){o=o||{};o.k=k;o.label=label;return o;}
-function SUB(t){return {sub:t};}
-function addr(p, opts){
-  opts = opts || {};
-  var a = [
-    F(p+'no','บ้านเลขที่',{w:'w2 k'}), F(p+'moo','หมู่ที่',{w:'w2 k'}), F(p+'village','วัด/หมู่บ้าน',{w:'w8'}),
-    F(p+'soi','ซอย',{w:'w6'}), F(p+'road','ถนน',{w:'w6'}),
-    F(p+'subdistrict','ตำบล/แขวง',{w:'w3'}), F(p+'district','อำเภอ/เขต',{w:'w3'}),
-    F(p+'province','จังหวัด',{w:'w3',list:'provinces'}), F(p+'zip','รหัสไปรษณีย์',{w:'w3',inputmode:'numeric',maxlength:5}),
-    F(p+'phone','โทรศัพท์',{w:'w3',type:'tel',req:opts.reqContact}), F(p+'fax','แฟกซ์',{w:'w3'}),
-    F(p+'email','E-mail',{w:'w6',type:'email',req:opts.reqContact})
-  ];
-  return a;
-}
-var TITLE_TH = ['พระ','พระมหา','พระครู','สามเณร','แม่ชี','นาย','นาง','นางสาว'];
-var TITLE_EN = ['Phra','Phramaha','Phrakhru','Samanera','Mae Chee','Mr.','Mrs.','Miss','Ms.'];
+/* ---------- โครงสร้างฟอร์มตามต้นฉบับ ---------- */
+const SCHEMA = [
+{ id:"s1", no:"๑", th:"ข้อมูลเบื้องต้น", en:"Basic Information", fields:[
+  {k:"pre_th",   th:"คำนำหน้าชื่อภาษาไทย", en:"Title (Thai)", w:6},
+  {k:"pre_en",   th:"คำนำหน้าชื่อภาษาอังกฤษ", en:"Title (English)", w:6},
+  {k:"fname_th", th:"ชื่อ", en:"First name (Thai)", w:4},
+  {k:"chaya",    th:"ฉายา", en:"Chaya / Monastic name", w:4},
+  {k:"lname_th", th:"นามสกุล", en:"Last name (Thai)", w:4},
+  {k:"name_en",  th:"NAME", en:"First name (English)", w:4},
+  {k:"bud_name", th:"BUDDHIST NAME", en:"Buddhist name", w:4},
+  {k:"surname",  th:"SURNAME", en:"Last name (English)", w:4},
+  {k:"temple",   th:"วัด", en:"Temple", w:6},
+  {k:"abbot",    th:"ชื่อเจ้าอาวาส", en:"Name of abbot", w:6},
+  {k:"idcard",   th:"เลขบัตรประจำตัวประชาชน / เลขหนังสือเดินทาง (ต่างชาติ)", en:"National ID no. / Passport no. (foreigners — letters allowed)", w:6, type:"idpass"},
+  {k:"blood",    th:"หมู่โลหิต", en:"Blood group", w:2},
+  {k:"b_day",    th:"เกิดวันที่", en:"Date of birth (day)", w:2},
+  {k:"b_month",  th:"เดือน", en:"Month", w:2},
+  {k:"b_year",   th:"พ.ศ.", en:"Year (B.E.)", w:3},
+  {k:"ethnic",   th:"เชื้อชาติ", en:"Ethnicity", w:3},
+  {k:"nation",   th:"สัญชาติ", en:"Nationality", w:3},
+  {k:"b_prov",   th:"สถานที่เกิดจังหวัด", en:"Province of birth", w:3},
+  {k:"religion", th:"ศาสนา", en:"Religion", w:3},
+  {k:"career",   th:"อาชีพ", en:"Occupation", w:3},
+  {k:"height",   th:"ส่วนสูง (ซม.)", en:"Height (cm)", w:3},
+  {k:"weight",   th:"น้ำหนัก (กก.)", en:"Weight (kg)", w:3},
+  {k:"ord_day",  th:"บรรพชา/อุปสมบทวันที่", en:"Ordination date (day)", w:3},
+  {k:"ord_month",th:"เดือน", en:"Month", w:2},
+  {k:"ord_year", th:"พ.ศ.", en:"Year (B.E.)", w:2},
+  {k:"ord_age",  th:"อายุ", en:"Age", w:2},
+  {k:"pansa",    th:"พรรษา", en:"Vassa (years in monkhood)", w:2},
+  {k:"nikaya",   th:"นิกาย", en:"Nikaya (sect)", w:3}
+]},
 
-var SECTIONS = [
-  {id:'sec-apply', title:'แบบการสมัคร', fields:[
-    F('appType','แบบการสมัคร (ระดับ/หลักสูตร)',{w:'w12',sel:C.PROGRAMS||[],req:true})
-  ]},
-  {id:'sec-person', title:'ข้อมูลส่วนตัว', hint:'บรรพชิตกรอกฉายาในช่อง "ฉายา/นามสกุล"', fields:[
-    F('prefixTh','คำนำหน้า (ไทย)',{w:'w3',list:'titleTh',req:true}), F('firstNameTh','ชื่อ (ไทย)',{w:'w3',req:true}), F('lastNameTh','ฉายา/นามสกุล (ไทย)',{w:'w6',req:true}),
-    F('prefixEn','Title (EN)',{w:'w3',list:'titleEn'}), F('firstNameEn','First Name (EN)',{w:'w3'}), F('buddhistNameEn','Buddhist Name (EN)',{w:'w3'}), F('lastNameEn','Surname (EN)',{w:'w3'}),
-    F('idNumber','เลขบัตรประชาชน / หนังสือเดินทาง',{w:'w6',req:true,inputmode:'numeric'}), F('bloodType','หมู่เลือด',{w:'w2 k',sel:['A','B','AB','O','ไม่ทราบ']}),
-    F('religion','ศาสนา',{w:'w2 k',val:'พุทธ'}), F('occupation','อาชีพ',{w:'w2'}),
-    SUB('วันเกิด'),
-    F('dobDay','วันที่',{w:'w2 k',sel:DAYS,req:true}), F('dobMonth','เดือน',{w:'w3 k',sel:MONTHS,req:true}), F('dobYear','พ.ศ.',{w:'w2 k',inputmode:'numeric',maxlength:4,req:true,ph:'25xx'}),
-    F('age','อายุ (ปี)',{w:'w2 k',inputmode:'numeric'}), F('birthProvince','จังหวัดที่เกิด',{w:'w3',list:'provinces'}),
-    F('ethnicity','เชื้อชาติ',{w:'w3',val:'ไทย'}), F('nationality','สัญชาติ',{w:'w3',val:'ไทย'}),
-    F('height','ส่วนสูง (ซม.)',{w:'w3 k',inputmode:'numeric'}), F('weight','น้ำหนัก (กก.)',{w:'w3 k',inputmode:'numeric'})
-  ]},
-  {id:'sec-monk', title:'ข้อมูลบรรพชิต', hint:'เฉพาะพระภิกษุ/สามเณร — คฤหัสถ์ข้ามส่วนนี้ได้', fields:[
-    F('abbotTemple','เจ้าอาวาส / วัดที่สังกัด',{w:'w12'}),
-    F('ordDay','บรรพชา/อุปสมบท วันที่',{w:'w2 k',sel:DAYS}), F('ordMonth','เดือน',{w:'w3 k',sel:MONTHS}), F('ordYear','พ.ศ.',{w:'w2 k',inputmode:'numeric',maxlength:4}),
-    F('vassa','พรรษา',{w:'w2 k',inputmode:'numeric'}), F('sect','นิกาย',{w:'w3',sel:['มหานิกาย','ธรรมยุติกนิกาย','อื่น ๆ']})
-  ]},
-  {id:'sec-family', title:'ข้อมูลครอบครัว', fields:[
-    SUB('บิดา'),
-    F('fatherName','ชื่อบิดา',{w:'w3'}), F('fatherSurname','นามสกุล',{w:'w3'}), F('fatherOccupation','อาชีพ',{w:'w2'}), F('fatherIncome','รายได้/เดือน (บาท)',{w:'w2 k',inputmode:'numeric'}), F('fatherStatus','สถานภาพ',{w:'w2 k',sel:['มีชีวิตอยู่','ถึงแก่กรรม']}),
-    SUB('มารดา'),
-    F('motherName','ชื่อมารดา',{w:'w3'}), F('motherSurname','นามสกุล',{w:'w3'}), F('motherOccupation','อาชีพ',{w:'w2'}), F('motherIncome','รายได้/เดือน (บาท)',{w:'w2 k',inputmode:'numeric'}), F('motherStatus','สถานภาพ',{w:'w2 k',sel:['มีชีวิตอยู่','ถึงแก่กรรม']}),
-    SUB('ข้อมูลเพิ่มเติม'),
-    F('parentsStatus','สถานภาพบิดา-มารดา',{w:'w3',sel:['อยู่ด้วยกัน','แยกกันอยู่','หย่าร้าง','บิดาหรือมารดาถึงแก่กรรม','อื่น ๆ']}),
-    F('siblingsCount','จำนวนพี่น้อง (รวมตนเอง)',{w:'w3 k',inputmode:'numeric'}), F('childNo','เป็นบุตรคนที่',{w:'w3 k',inputmode:'numeric'}), F('siblingsStudying','พี่น้องที่กำลังศึกษา (คน)',{w:'w3 k',inputmode:'numeric'}),
-    F('talents','ความถนัด/ความสนใจพิเศษ',{w:'w8'}), F('disability','ความพิการ',{w:'w4',list:'disab',val:'ไม่มี'})
-  ]},
-  {id:'sec-addr', title:'ที่อยู่', fields:[].concat(
-    [SUB('ที่อยู่ตามทะเบียนบ้าน')], addr('reg_'),
-    [SUB('ที่อยู่ปัจจุบัน (ที่ติดต่อได้)'), {html:'<label class="inline"><input type="checkbox" id="sameAddr"> ใช้ที่อยู่เดียวกับทะเบียนบ้าน</label>'}],
-    addr('cur_',{reqContact:true})
-  )},
-  {id:'sec-ref', title:'บุคคลอ้างอิง / ผู้ติดต่อได้กรณีฉุกเฉิน', fields:[].concat([
-    F('ref_name','ชื่อ-นามสกุล',{w:'w6'}), F('ref_relation','ความสัมพันธ์',{w:'w3'}), F('ref_age','อายุ',{w:'w3 k',inputmode:'numeric'}),
-    F('ref_occupation','อาชีพ',{w:'w6'}), F('ref_income','รายได้ต่อปี (บาท)',{w:'w6',inputmode:'numeric'})
-  ], addr('ref_'))},
-  {id:'sec-edu', title:'ประวัติการศึกษา', hint:'วุฒิที่ใช้สมัคร (ป.โท ใช้วุฒิ ป.ตรี · ป.เอก ใช้วุฒิ ป.โท)', fields:[
-    F('edu_degree','วุฒิที่ใช้สมัคร',{w:'w6',req:true,ph:'เช่น พุทธศาสตรบัณฑิต (พธ.บ.)'}), F('edu_institution','สถาบันการศึกษา',{w:'w6',req:true}),
-    F('edu_faculty','คณะ',{w:'w4'}), F('edu_department','ภาควิชา',{w:'w4'}), F('edu_major','สาขาวิชา',{w:'w4'}),
-    F('edu_gradDay','สำเร็จการศึกษา วันที่',{w:'w2 k',sel:DAYS}), F('edu_gradMonth','เดือน',{w:'w3 k',sel:MONTHS}), F('edu_gradYear','พ.ศ.',{w:'w2 k',inputmode:'numeric',maxlength:4}),
-    F('edu_docNo','เลขที่เอกสาร (ใบรับรอง/ใบปริญญา)',{w:'w5'}),
-    F('edu_gpa','เกรดเฉลี่ย (GPA)',{w:'w3 k',inputmode:'decimal'}), F('edu_cgpa','เกรดเฉลี่ยสะสม (CGPA)',{w:'w3 k',inputmode:'decimal'}), F('edu_credits','หน่วยกิตสะสม',{w:'w3 k',inputmode:'numeric'}),
-    SUB('ที่อยู่สถาบัน'),
-    F('edu_address','เลขที่/อาคาร',{w:'w6'}), F('edu_road','ถนน',{w:'w6'}),
-    F('edu_subdistrict','ตำบล/แขวง',{w:'w3'}), F('edu_district','อำเภอ/เขต',{w:'w3'}), F('edu_province','จังหวัด',{w:'w3',list:'provinces'}), F('edu_zip','รหัสไปรษณีย์',{w:'w3 k',inputmode:'numeric',maxlength:5}),
-    F('edu_phone','โทรศัพท์',{w:'w3'}), F('edu_fax','แฟกซ์',{w:'w3'})
-  ]},
-  {id:'sec-religious', title:'การศึกษาทางธรรม (ถ้ามี)', fields:[
-    SUB('นักธรรม / ธรรมศึกษา'),
-    F('dham_level','ชั้น',{w:'w4',sel:['นักธรรมชั้นตรี','นักธรรมชั้นโท','นักธรรมชั้นเอก','ธรรมศึกษาชั้นตรี','ธรรมศึกษาชั้นโท','ธรรมศึกษาชั้นเอก']}),
-    F('dham_year','พ.ศ.',{w:'w2 k',inputmode:'numeric',maxlength:4}), F('dham_school','สำนักเรียน/คณะจังหวัด',{w:'w6'}),
-    F('dham_docNo','เลขที่เอกสาร',{w:'w4'}), F('dham_affil','สังกัด',{w:'w8'}),
-    F('dham_subdistrict','ตำบล/แขวง',{w:'w3'}), F('dham_district','อำเภอ/เขต',{w:'w3'}), F('dham_province','จังหวัด',{w:'w3',list:'provinces'}), F('dham_zip','รหัสไปรษณีย์',{w:'w3 k',inputmode:'numeric',maxlength:5}),
-    SUB('บาลี (เปรียญธรรม)'),
-    F('pali_level','เปรียญธรรม',{w:'w4',sel:['ประโยค 1-2','ป.ธ.3','ป.ธ.4','ป.ธ.5','ป.ธ.6','ป.ธ.7','ป.ธ.8','ป.ธ.9']}),
-    F('pali_year','ประโยค พ.ศ.',{w:'w2 k',inputmode:'numeric',maxlength:4}), F('pali_school','สำนักเรียน/คณะจังหวัด',{w:'w6'}),
-    F('pali_docNo','เลขที่เอกสาร',{w:'w4'}), F('pali_affil','สังกัด',{w:'w8'}),
-    F('pali_subdistrict','ตำบล/แขวง',{w:'w3'}), F('pali_district','อำเภอ/เขต',{w:'w3'}), F('pali_province','จังหวัด',{w:'w3',list:'provinces'}), F('pali_zip','รหัสไปรษณีย์',{w:'w3 k',inputmode:'numeric',maxlength:5})
-  ]},
-  {id:'sec-news', title:'ท่านทราบข่าวการรับสมัครจาก', fields:[
-    F('newsSource','',{w:'w12',checks:['เว็บไซต์ มจร','Facebook หลักสูตร','LINE','ศิษย์เก่า/รุ่นพี่','เพื่อน/ญาติ','อาจารย์/วัด','อื่น ๆ']})
-  ]}
+{ id:"s2", no:"๒", th:"ข้อมูล สกอ.", en:"OHEC (Higher Education Commission) Data", fields:[
+  {k:"fa_name", th:"บิดาชื่อ", en:"Father's first name", w:3},
+  {k:"fa_last", th:"นามสกุล", en:"Last name", w:3},
+  {k:"fa_job",  th:"อาชีพ", en:"Occupation", w:3},
+  {k:"fa_income", th:"รายได้ต่อ/เดือน", en:"Monthly income", w:3},
+  {k:"mo_name", th:"มารดาชื่อ", en:"Mother's first name", w:3},
+  {k:"mo_last", th:"นามสกุล", en:"Last name", w:3},
+  {k:"mo_job",  th:"อาชีพ", en:"Occupation", w:3},
+  {k:"mo_income", th:"รายได้ต่อ/เดือน", en:"Monthly income", w:3},
+  {k:"fa_status", th:"สถานภาพบิดา", en:"Father's status", w:6, type:"radio",
+     opts:[{th:"ถึงแก่กรรม",en:"Deceased"},{th:"มีชีวิตอยู่",en:"Living"}]},
+  {k:"mo_status", th:"สถานภาพมารดา", en:"Mother's status", w:6, type:"radio",
+     opts:[{th:"ถึงแก่กรรม",en:"Deceased"},{th:"มีชีวิตอยู่",en:"Living"}]},
+  {k:"pa_status", th:"สถานภาพบิดา/มารดา", en:"Parents' marital status", w:8, type:"radio",
+     opts:[{th:"อยู่ด้วยกัน",en:"Living together"},{th:"แยกกันอยู่",en:"Separated"},{th:"อื่นๆ (ระบุ)",en:"Other (specify)"}]},
+  {k:"pa_other", th:"อื่นๆ (ระบุ)", en:"Other (specify)", w:4},
+  {k:"sib_total", th:"มีพี่น้องร่วมบิดา/มารดาเดียวกัน (คน)", en:"Number of siblings", w:4},
+  {k:"sib_order", th:"เป็นลูกคนที่", en:"Birth order", w:4},
+  {k:"sib_study", th:"พี่น้องที่กำลังศึกษาอยู่ (คน)", en:"Siblings currently studying", w:4},
+  {k:"talent", th:"ความถนัด/ความสนใจพิเศษ", en:"Special aptitude / interests", w:6},
+  {k:"disable", th:"ความพิการ", en:"Disability", w:3, type:"radio",
+     opts:[{th:"ปกติ",en:"None"},{th:"พิการทาง...",en:"Disability (specify)"}]},
+  {k:"disable_txt", th:"พิการทาง (ระบุ)", en:"Disability details", w:3}
+]},
+
+{ id:"s3", no:"๓", th:"ที่อยู่ตามทะเบียนบ้าน", en:"Address per House Registration", fields:[
+  {k:"r_no", th:"บ้านเลขที่", en:"House no.", w:2},
+  {k:"r_moo", th:"หมู่ที่", en:"Moo (village no.)", w:2},
+  {k:"r_village", th:"วัด/หมู่บ้าน", en:"Temple / Village", w:4},
+  {k:"r_soi", th:"ซอย", en:"Soi (lane)", w:2},
+  {k:"r_road", th:"ถนน", en:"Road", w:2},
+  {k:"r_tambon", th:"ตำบล/แขวง", en:"Sub-district", w:3},
+  {k:"r_amphoe", th:"อำเภอ/เขต", en:"District", w:3},
+  {k:"r_prov", th:"จังหวัด", en:"Province", w:3},
+  {k:"r_zip", th:"รหัสไปรษณีย์", en:"Postal code", w:3},
+  {k:"r_tel", th:"โทร", en:"Telephone", w:4},
+  {k:"r_fax", th:"แฟกซ์", en:"Fax", w:4},
+  {k:"r_email", th:"E–mail", en:"E-mail", w:4}
+]},
+
+{ id:"s4", no:"๔", th:"ที่อยู่ปัจจุบัน", en:"Current Address", fields:[
+  {k:"c_same", th:"ใช้ที่อยู่เดียวกับทะเบียนบ้าน", en:"Same as house registration address", w:12, type:"check",
+     opts:[{th:"ใช่ (คัดลอกอัตโนมัติ)",en:"Yes (auto-copy)"}]},
+  {k:"c_no", th:"บ้านเลขที่", en:"House no.", w:2},
+  {k:"c_moo", th:"หมู่ที่", en:"Moo (village no.)", w:2},
+  {k:"c_village", th:"วัด/หมู่บ้าน", en:"Temple / Village", w:4},
+  {k:"c_soi", th:"ซอย", en:"Soi (lane)", w:2},
+  {k:"c_road", th:"ถนน", en:"Road", w:2},
+  {k:"c_tambon", th:"ตำบล/แขวง", en:"Sub-district", w:3},
+  {k:"c_amphoe", th:"อำเภอ/เขต", en:"District", w:3},
+  {k:"c_prov", th:"จังหวัด", en:"Province", w:3},
+  {k:"c_zip", th:"รหัสไปรษณีย์", en:"Postal code", w:3},
+  {k:"c_tel", th:"โทร", en:"Telephone", w:4},
+  {k:"c_fax", th:"แฟกซ์", en:"Fax", w:4},
+  {k:"c_email", th:"E–mail", en:"E-mail", w:4}
+]},
+
+{ id:"s5", no:"๕", th:"บุคคลอ้างอิง", en:"Reference Person", fields:[
+  {k:"ref_name", th:"ชื่อบุคคลอ้างอิง ชื่อ", en:"Reference first name", w:4},
+  {k:"ref_last", th:"นามสกุล", en:"Last name", w:4},
+  {k:"ref_rel", th:"มีความสัมพันธ์เป็น", en:"Relationship", w:4},
+  {k:"ref_income", th:"รายได้ต่อ/ปี", en:"Annual income", w:4},
+  {k:"ref_age", th:"อายุ", en:"Age", w:2},
+  {k:"ref_job", th:"อาชีพ", en:"Occupation", w:3},
+  {k:"ref_no", th:"บ้านเลขที่", en:"House no.", w:3},
+  {k:"ref_moo", th:"หมู่ที่", en:"Moo", w:2},
+  {k:"ref_village", th:"วัด/หมู่บ้าน", en:"Temple / Village", w:4},
+  {k:"ref_soi", th:"ซอย", en:"Soi", w:3},
+  {k:"ref_road", th:"ถนน", en:"Road", w:3},
+  {k:"ref_tambon", th:"ตำบล/แขวง", en:"Sub-district", w:3},
+  {k:"ref_amphoe", th:"อำเภอ/เขต", en:"District", w:3},
+  {k:"ref_prov", th:"จังหวัด", en:"Province", w:3},
+  {k:"ref_zip", th:"รหัสไปรษณีย์", en:"Postal code", w:3},
+  {k:"ref_tel", th:"โทร", en:"Telephone", w:4},
+  {k:"ref_fax", th:"แฟกซ์", en:"Fax", w:4},
+  {k:"ref_email", th:"E–mail", en:"E-mail", w:4}
+]},
+
+{ id:"s6", no:"๖", th:"ประวัติทางการศึกษา", en:"Educational Background", fields:[
+  {k:"ed_level", th:"วุฒิการศึกษาที่ใช้สมัครระดับ", en:"Degree used for application", w:4},
+  {k:"ed_faculty", th:"คณะ", en:"Faculty", w:4},
+  {k:"ed_dept", th:"ภาควิชา", en:"Department", w:4},
+  {k:"ed_major", th:"สาขาวิชา", en:"Major / Field of study", w:4},
+  {k:"ed_inst", th:"สถาบันการศึกษา", en:"Institution", w:4},
+  {k:"ed_day", th:"เมื่อวันที่", en:"Graduation day", w:1},
+  {k:"ed_month", th:"เดือน", en:"Month", w:1},
+  {k:"ed_year", th:"พ.ศ.", en:"Year (B.E.)", w:2},
+  {k:"ed_docno", th:"เลขที่เอกสาร", en:"Document no.", w:3},
+  {k:"ed_addr", th:"ที่อยู่สถานศึกษา", en:"Institution address", w:5},
+  {k:"ed_road", th:"ถนน", en:"Road", w:4},
+  {k:"ed_tambon", th:"ตำบล/แขวง", en:"Sub-district", w:3},
+  {k:"ed_amphoe", th:"อำเภอ/เขต", en:"District", w:3},
+  {k:"ed_prov", th:"จังหวัด", en:"Province", w:3},
+  {k:"ed_zip", th:"รหัสไปรษณีย์", en:"Postal code", w:3},
+  {k:"ed_tel", th:"โทร", en:"Telephone", w:3},
+  {k:"ed_fax", th:"แฟกซ์", en:"Fax", w:3},
+  {k:"ed_gpa", th:"เกรดเฉลี่ย", en:"GPA", w:3},
+  {k:"ed_gpax", th:"เกรดเฉลี่ยสะสม", en:"Cumulative GPA (GPAX)", w:3},
+  {k:"ed_credit", th:"หน่วยกิตสะสม", en:"Total credits", w:3}
+]},
+
+{ id:"s7", no:"๗", th:"วุฒิการศึกษาทางธรรม (ถ้ามี)", en:"Dhamma & Pali Qualifications (if any)", fields:[
+  {k:"dh_head", th:"— นักธรรม / ธรรมศึกษา —", en:"— Nak Dhamma / Dhamma Studies —", w:12, type:"head"},
+  {k:"dh_level", th:"สอบได้นักธรรม/ธรรมศึกษาชั้น", en:"Dhamma level passed", w:4},
+  {k:"dh_year", th:"พ.ศ.", en:"Year (B.E.)", w:2},
+  {k:"dh_office", th:"สำนักเรียน/คณะจังหวัด", en:"Dhamma school / Provincial sangha", w:6},
+  {k:"dh_docno", th:"เลขที่เอกสาร", en:"Document no.", w:4},
+  {k:"dh_affil", th:"สังกัด", en:"Affiliation", w:4},
+  {k:"dh_tambon", th:"ตำบล/แขวง", en:"Sub-district", w:4},
+  {k:"dh_amphoe", th:"อำเภอ/เขต", en:"District", w:4},
+  {k:"dh_prov", th:"จังหวัด", en:"Province", w:4},
+  {k:"dh_zip", th:"รหัสไปรษณีย์", en:"Postal code", w:4},
+  {k:"pa_head", th:"— เปรียญธรรม (บาลี) —", en:"— Parian Dhamma (Pali) —", w:12, type:"head"},
+  {k:"pl_level", th:"วุฒิบาลีชั้นที่ใช้สมัครเปรียญธรรม", en:"Pali level used for application", w:5},
+  {k:"pl_grade", th:"ประโยค", en:"Prayok (grade)", w:3},
+  {k:"pl_year", th:"พ.ศ.", en:"Year (B.E.)", w:4},
+  {k:"pl_office", th:"สำนักเรียน/คณะจังหวัด", en:"Pali school / Provincial sangha", w:6},
+  {k:"pl_docno", th:"เลขที่เอกสาร", en:"Document no.", w:3},
+  {k:"pl_affil", th:"สังกัด", en:"Affiliation", w:3},
+  {k:"pl_tambon", th:"ตำบล/แขวง", en:"Sub-district", w:4},
+  {k:"pl_amphoe", th:"อำเภอ/เขต", en:"District", w:4},
+  {k:"pl_prov", th:"จังหวัด", en:"Province", w:2},
+  {k:"pl_zip", th:"รหัสไปรษณีย์", en:"Postal code", w:2}
+]},
+
+{ id:"s8", no:"๘", th:"ท่านได้รับทราบข่าวการรับสมัครจาก (ตอบได้มากกว่า ๑ ข้อ)", en:"How did you hear about the admission? (multiple answers allowed)", fields:[
+  {k:"src", th:"แหล่งข่าว", en:"Source of information", w:12, type:"check",
+    opts:[{th:"หนังสือพิมพ์",en:"Newspaper"},{th:"โปสเตอร์",en:"Poster"},
+          {th:"แผ่นพับแนะนำ",en:"Brochure"},{th:"Website",en:"Website"},
+          {th:"นิสิตปัจจุบันแนะนำ",en:"Current student"},{th:"ป้ายประชาสัมพันธ์",en:"Public banner"},
+          {th:"อื่น ๆ",en:"Other"}]},
+  {k:"src_other", th:"อื่น ๆ (ระบุ)", en:"Other (specify)", w:12}
+]},
+
+{ id:"s9", no:"๙", th:"เอกสารแนบ / อัปโหลดไฟล์", en:"Attachments / File Upload", fields:[
+  {k:"files", th:"แนบไฟล์เอกสาร (ทรานสคริปต์ ใบปริญญา สำเนาบัตรประชาชน/พาสปอร์ต ใบเปลี่ยนชื่อ personal statement, CV ฯลฯ) — แนบได้หลายไฟล์", en:"Attach documents (transcript, degree, ID/passport copy, name-change certificate, personal statement, CV, etc.) — multiple files allowed", w:12, type:"files"},
+  {k:"slip", th:"หลักฐานการโอนค่าธรรมเนียมการสมัคร (ป.โท 500 บาท / ป.เอก 1,000 บาท)", en:"Admission fee payment slip (M.A. 500 THB / Ph.D. 1,000 THB)", w:12, type:"files"},
+  {k:"file_note", th:"หมายเหตุเกี่ยวกับเอกสารแนบ", en:"Note about attachments", w:12, type:"textarea"}
+]}
 ];
 
-// ── สร้างฟอร์ม ──
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function fieldHtml(f){
-  if (f.sub) return '<div class="sub">'+esc(f.sub)+'</div>';
-  if (f.html) return '<div class="f w12">'+f.html+'</div>';
-  var cls = 'f ' + (f.w||'');
-  var lab = f.label ? '<label for="'+f.k+'">'+esc(f.label)+(f.req?' <span class="req">*</span>':'')+'</label>' : '';
-  var ctl;
-  if (f.sel) {
-    ctl = '<select id="'+f.k+'" name="'+f.k+'"'+(f.req?' required':'')+'><option value="">— เลือก —</option>'+
-      f.sel.map(function(o){return '<option>'+esc(o)+'</option>';}).join('')+'</select>';
-  } else if (f.checks) {
-    ctl = '<div class="checks" id="'+f.k+'">'+f.checks.map(function(o){
-      return '<label><input type="checkbox" name="'+f.k+'" value="'+esc(o)+'"> '+esc(o)+'</label>';}).join('')+
-      '<label>ระบุ <input type="text" name="'+f.k+'_other" style="width:180px"></label></div>';
-  } else {
-    ctl = '<input id="'+f.k+'" name="'+f.k+'" type="'+(f.type||'text')+'"'+
-      (f.req?' required':'')+(f.list?' list="'+f.list+'"':'')+(f.inputmode?' inputmode="'+f.inputmode+'"':'')+
-      (f.maxlength?' maxlength="'+f.maxlength+'"':'')+(f.ph?' placeholder="'+esc(f.ph)+'"':'')+
-      (f.val?' value="'+esc(f.val)+'"':'')+'>';
+/* ---------- เนื้อหาหลักสูตรเริ่มต้น (แอดมินแก้ไข/แทนที่ได้) ---------- */
+const DEFAULT_DESC_TH = `
+<div class="prog">
+  <p class="lead">พุทธจิตวิทยา: เส้นทางสู่การรู้เท่าทันและเป็นนายของจิตตนเอง<br>
+  <small style="font-weight:400;color:var(--muted)">Buddhist Psychology — A Path to Profound Self-Mastery · หลักสูตรนานาชาติ ออนไลน์ 100% (English-language, fully online)</small></p>
+
+  <div class="chips">
+    <span class="chip">🎓 ป.โท 36 หน่วยกิต / 2 ปี</span>
+    <span class="chip">🎓 ป.เอก 54 หน่วยกิต / 3 ปี</span>
+    <span class="chip">💻 เรียนออนไลน์ 100% เสาร์–อาทิตย์</span>
+    <span class="chip">🌏 เรียนได้จากทุกที่ทั่วโลก</span>
+    <span class="chip">🗣️ สอนเป็นภาษาอังกฤษ</span>
+  </div>
+
+  <div>
+    <h4>จุดเด่นของหลักสูตร <small>Why this program</small></h4>
+    <div class="cards">
+      <div class="card"><b>ภูมิปัญญาโบราณ + วิทยาศาสตร์สมัยใหม่</b><span>เชื่อมพุทธธรรม 2,500 ปี กับจิตวิทยาเชิงประจักษ์ เช่น MBSR</span></div>
+      <div class="card"><b>จิตเป็นผู้นำสรรพสิ่ง</b><span>ดับทุกข์ที่ต้นเหตุ ด้วยศีล สมาธิ ปัญญา — ทักษะแกนของผู้นำและนักบำบัด</span></div>
+      <div class="card"><b>เรียนรู้ผ่านการปฏิบัติจริง</b><span>พัฒนา self-awareness, emotional intelligence และ grit จากทฤษฎีสู่ปัญญาที่ใช้ได้จริง</span></div>
+      <div class="card"><b>ยืดหยุ่นสำหรับคนทำงาน</b><span>เรียนออนไลน์เต็มรูปแบบ ไม่ต้องหยุดงานหรือย้ายถิ่นฐาน</span></div>
+    </div>
+  </div>
+
+  <div class="split">
+    <div>
+      <h4>คุณสมบัติและการคัดเลือก <small>Requirements &amp; selection</small></h4>
+      <ul>
+        <li>ผลการเรียนดี พร้อมทรานสคริปต์และใบปริญญา</li>
+        <li>Personal statement แสดงความมุ่งมั่นต่อพุทธจิตวิทยา</li>
+        <li>หลักฐานความสามารถภาษาอังกฤษ (ถ้ามีเงื่อนไข) และ CV</li>
+        <li><small style="color:var(--muted)">เกณฑ์พิจารณา: ความเป็นเลิศทางวิชาการ · ความมุ่งมั่นในการปฏิบัติภาวนา · ศักยภาพในการสร้างคุณูปการต่อวงวิชาการ</small></li>
+      </ul>
+    </div>
+    <div>
+      <h4>เกณฑ์ภาษาอังกฤษ <small>English requirement (เลือกอย่างใดอย่างหนึ่ง)</small></h4>
+      <div class="chips">
+        <span class="chip">TOEFL (PBT) ≥ 550</span><span class="chip">IELTS ≥ 5.5</span>
+        <span class="chip">CU-TEP ≥ 70</span><span class="chip">TU-GET ≥ 600</span>
+      </div>
+      <p style="margin:8px 0 0;font-size:13.5px;color:var(--muted)">ทางเลือก: ผ่านรายวิชา MCU 005 และ MCU 006</p>
+    </div>
+  </div>
+
+  <div>
+    <h4>โครงสร้างหลักสูตร <small>Program structure</small></h4>
+    <div class="cards">
+      <div class="card"><b>ป.โท แผน ก แบบ ก(1)</b><span>วิทยานิพนธ์ 36 หน่วยกิต — เน้นวิจัยเข้มข้น</span></div>
+      <div class="card"><b>ป.โท แผน ก แบบ ก(2)</b><span>รายวิชา 21 + วิทยานิพนธ์ 15 หน่วยกิต</span></div>
+      <div class="card"><b>ป.เอก แบบ ๑.๑</b><span>ดุษฎีนิพนธ์ 54 หน่วยกิต — สำหรับผู้จบสายตรง</span></div>
+      <div class="card"><b>ป.เอก แบบ ๒.๑</b><span>รายวิชา 18 + ดุษฎีนิพนธ์ 36 หน่วยกิต — สำหรับผู้จบไม่ตรงสาย</span></div>
+    </div>
+    <p style="margin:8px 0 0;font-size:13.5px"><b>เงื่อนไขสำเร็จการศึกษา:</b> เรียนครบหน่วยกิตตามแผน · CGPA ไม่ต่ำกว่า 3.00 · ผ่านการสอบวัดคุณสมบัติ/ประมวลความรู้</p>
+  </div>
+
+  <div>
+    <h4>เส้นทางอาชีพ <small>Career pathways</small></h4>
+    <div class="cards">
+      <div class="card"><b>สุขภาพจิตและการให้คำปรึกษา</b><span>ครูสอนสติ/สมาธิ (MBSR, MBCT) · นักให้คำปรึกษาเชิงพุทธ · อนุศาสนาจารย์ในโรงพยาบาล · นักออกแบบโปรแกรมสุขภาวะ</span></div>
+      <div class="card"><b>การศึกษาและวิชาการ</b><span>อาจารย์มหาวิทยาลัย · นักวิจัยด้านสติและ neuroplasticity · นักพัฒนาหลักสูตรภาวนาศึกษา</span></div>
+      <div class="card"><b>องค์กรและภาวะผู้นำ</b><span>วิทยากร/ที่ปรึกษาองค์กร · HR ด้าน well-being · Executive coach</span></div>
+      <div class="card"><b>ภาคสังคมและ NGO</b><span>ผู้อำนวยการโครงการฟื้นฟูผู้ติดยา/เยียวยาบาดแผลใจ · นักพัฒนาชุมชน · นักวิจัยด้านสันติภาพ</span></div>
+    </div>
+    <p style="margin:8px 0 0;font-size:13.5px"><b>ทักษะที่ได้:</b> การรู้เท่าทันตนเองและ EQ · การใช้เหตุผลเชิงจริยธรรม · การสื่อสารด้วยความกรุณาและไกล่เกลี่ยความขัดแย้ง · การวิเคราะห์สภาวะจิตและพฤติกรรม · ความเชี่ยวชาญการปฏิบัติภาวนา</p>
+  </div>
+
+  <div class="hl">
+    <h4>✨ ทุนพิเศษ 2026 Presidential Scholarship</h4>
+    <p style="margin:0;font-size:14px">สนับสนุนค่าเล่าเรียนสูงสุด <b>100,000 บาท</b> สำหรับผู้สมัครที่มีคุณสมบัติโดดเด่น —
+    <b>ป.โท</b> ชำระสุทธิ 100,000 บาท · <b>ป.เอก</b> 350,000 บาท (อัตราเดียวกันทั้งนิสิตไทยและต่างชาติ)</p>
+  </div>
+
+  <div class="split">
+    <div>
+      <h4>ค่าเล่าเรียน ป.โท <small>MA · 2 ปี 4 ภาคเรียน (รวม 200,000 · หลังทุน 100,000 บาท)</small></h4>
+      <table><thead><tr><th>ภาคเรียน</th><th>กำหนดชำระ</th><th>บาท</th></tr></thead><tbody>
+        <tr><td>1/2569</td><td>1–15 ก.ค. 2026</td><td class="n">26,500</td></tr>
+        <tr><td>2/2569</td><td>1–15 ม.ค. 2027</td><td class="n">25,500</td></tr>
+        <tr><td>1/2570</td><td>1–15 ก.ค. 2027</td><td class="n">24,500</td></tr>
+        <tr><td>2/2570</td><td>1–15 ม.ค. 2028</td><td class="n">23,500</td></tr>
+        <tr class="tot"><td colspan="2">รวม</td><td class="n">100,000</td></tr></tbody></table>
+    </div>
+    <div>
+      <h4>ค่าเล่าเรียน ป.เอก <small>PhD · 3 ปี 6 ภาคเรียน (รวม 350,000 บาท)</small></h4>
+      <table><thead><tr><th>ภาคเรียน</th><th>กำหนดชำระ</th><th>บาท</th></tr></thead><tbody>
+        <tr><td>1/2569</td><td>1–15 ก.ค. 2026</td><td class="n">75,000</td></tr>
+        <tr><td>2/2569</td><td>1–15 ม.ค. 2027</td><td class="n">70,000</td></tr>
+        <tr><td>1/2570</td><td>1–15 ก.ค. 2027</td><td class="n">65,000</td></tr>
+        <tr><td>2/2570</td><td>1–15 ม.ค. 2028</td><td class="n">60,000</td></tr>
+        <tr><td>1/2571</td><td>1–15 ก.ค. 2028</td><td class="n">55,000</td></tr>
+        <tr><td>2/2571</td><td>1–15 ม.ค. 2029</td><td class="n">25,000</td></tr>
+        <tr class="tot"><td colspan="2">รวม</td><td class="n">350,000</td></tr></tbody></table>
+    </div>
+  </div>
+
+  <div class="split">
+    <div>
+      <h4>วิธีสมัคร <small>How to apply</small></h4>
+      <ul>
+        <li>ทรานสคริปต์และใบประกาศระดับมัธยม/วิทยาลัย</li>
+        <li>ทรานสคริปต์และใบปริญญาระดับอุดมศึกษา</li>
+        <li>หลักฐานภาษาอังกฤษ (สำหรับผู้สมัครชาวไทย)</li>
+        <li>Personal statement และ CV ฉบับปัจจุบัน</li>
+      </ul>
+      <p style="margin:6px 0 0;font-size:13px;color:var(--muted)">เจ้าหน้าที่จะยืนยันการรับเอกสารและส่งต่อให้ภาควิชาพิจารณา</p>
+    </div>
+    <div>
+      <h4>ค่าธรรมเนียมการสมัคร <small>Admission fee</small></h4>
+      <div class="cards">
+        <div class="card"><b>ป.โท 500 บาท</b><span>ธนาคารทหารไทยธนชาต (TMB Thanachart)<br>ชื่อบัญชี Mahachulalongkorn<br>เลขที่ <b>633-2-50868-5</b></span></div>
+        <div class="card"><b>ป.เอก 1,000 บาท</b><span>ธนาคารทหารไทยธนชาต (TMB Thanachart)<br>ชื่อบัญชี Mahachulalongkorn<br>เลขที่ <b>633-2-51757-9</b></span></div>
+      </div>
+      <p style="margin:6px 0 0;font-size:13px;color:var(--muted)">แนบหลักฐานการชำระเงินในหัวข้อ ๙ เอกสารแนบ</p>
+    </div>
+  </div>
+</div>`;
+
+const DEFAULT_DESC_EN = `
+<div class="prog">
+  <p class="lead">Buddhist Psychology — A Path to Profound Self-Mastery<br>
+  <small style="font-weight:400;color:var(--muted)">M.A. &amp; Ph.D. · International programme · 100% online, taught in English</small></p>
+
+  <div class="chips">
+    <span class="chip">🎓 M.A. — 36 credits / 2 years</span>
+    <span class="chip">🎓 Ph.D. — 54 credits / 3 years</span>
+    <span class="chip">💻 100% online, weekend classes</span>
+    <span class="chip">🌏 Study from anywhere</span>
+    <span class="chip">🗣️ English-language</span>
+  </div>
+
+  <div>
+    <h4>Why this programme</h4>
+    <div class="cards">
+      <div class="card"><b>Ancient wisdom, modern application</b><span>Bridges 2,500 years of contemplative practice with empirically validated psychology (e.g. MBSR).</span></div>
+      <div class="card"><b>The mind as the master</b><span>Transform suffering at its root through purity, concentration and insight — essentials for leadership and therapy.</span></div>
+      <div class="card"><b>Beyond theory</b><span>Practice-based training that builds self-awareness, emotional intelligence and grit — knowledge become lived wisdom.</span></div>
+      <div class="card"><b>A flexible path</b><span>Built for working professionals and global students — advance your degree without pausing your life.</span></div>
+    </div>
+  </div>
+
+  <div class="split">
+    <div>
+      <h4>Requirements &amp; selection</h4>
+      <ul>
+        <li>Strong academic credentials, transcripts and certificates</li>
+        <li>Personal statement showing commitment to Buddhist psychology</li>
+        <li>Evidence of English proficiency (if applicable) and an up-to-date CV</li>
+        <li><small style="color:var(--muted)">Assessed on: academic excellence · genuine passion for contemplative practice · potential to contribute to the field</small></li>
+      </ul>
+    </div>
+    <div>
+      <h4>English language requirement <small>(meet any one)</small></h4>
+      <div class="chips">
+        <span class="chip">TOEFL (PBT) ≥ 550</span><span class="chip">IELTS ≥ 5.5</span>
+        <span class="chip">CU-TEP ≥ 70</span><span class="chip">TU-GET ≥ 600</span>
+      </div>
+      <p style="margin:8px 0 0;font-size:13.5px;color:var(--muted)">Alternative: pass courses MCU 005 and MCU 006.</p>
+    </div>
+  </div>
+
+  <div>
+    <h4>Programme structure</h4>
+    <div class="cards">
+      <div class="card"><b>M.A. Plan A1</b><span>Thesis only — 36 credits. For an intensive research focus.</span></div>
+      <div class="card"><b>M.A. Plan A2</b><span>Coursework 21 + thesis 15 credits. For academics and scholars.</span></div>
+      <div class="card"><b>Ph.D. Plan 1.1</b><span>Dissertation only — 54 credits. For holders of a Master's in the same field.</span></div>
+      <div class="card"><b>Ph.D. Plan 2.1</b><span>Coursework 18 + dissertation 36 credits. For Master's in other fields.</span></div>
+    </div>
+    <p style="margin:8px 0 0;font-size:13.5px"><b>Graduation:</b> complete all credits of your plan · maintain CGPA ≥ 3.00 · pass the Comprehensive / Qualifying Examination.</p>
+  </div>
+
+  <div>
+    <h4>Career pathways</h4>
+    <div class="cards">
+      <div class="card"><b>Mental health &amp; counselling</b><span>Mindfulness/meditation instructor (MBSR, MBCT) · contemplative counsellor or coach · pastoral &amp; spiritual care · wellness programme developer</span></div>
+      <div class="card"><b>Education &amp; academia</b><span>University lecturer · research associate in mindfulness and neuroplasticity · contemplative curriculum developer</span></div>
+      <div class="card"><b>Organisational &amp; leadership</b><span>Corporate trainer/consultant · HR wellbeing specialist · executive coach</span></div>
+      <div class="card"><b>Non-profit &amp; social sector</b><span>Programme director for recovery and trauma healing · community organiser · NGO researcher in peace and sustainable development</span></div>
+    </div>
+    <p style="margin:8px 0 0;font-size:13.5px"><b>Transferable skills:</b> deep self-awareness and emotional intelligence · ethical reasoning · conflict resolution and compassionate communication · critical analysis of mental states and behaviour · expertise in contemplative practice.</p>
+  </div>
+
+  <div class="hl">
+    <h4>✨ 2026 Presidential Scholarship</h4>
+    <p style="margin:0;font-size:14px">Up to <b>100,000 THB</b> in direct tuition support for exceptional candidates —
+    <b>M.A.</b> net tuition 100,000 THB · <b>Ph.D.</b> 350,000 THB, the same rate for Thai and international students.</p>
+  </div>
+
+  <div class="split">
+    <div>
+      <h4>M.A. tuition <small>2 years · 4 semesters (total 200,000 → 100,000 THB after scholarship)</small></h4>
+      <table><thead><tr><th>Semester</th><th>Payment due</th><th>THB</th></tr></thead><tbody>
+        <tr><td>1/2026</td><td>1–15 July 2026</td><td class="n">26,500</td></tr>
+        <tr><td>2/2026</td><td>1–15 Jan 2027</td><td class="n">25,500</td></tr>
+        <tr><td>1/2027</td><td>1–15 July 2027</td><td class="n">24,500</td></tr>
+        <tr><td>2/2027</td><td>1–15 Jan 2028</td><td class="n">23,500</td></tr>
+        <tr class="tot"><td colspan="2">Total</td><td class="n">100,000</td></tr></tbody></table>
+    </div>
+    <div>
+      <h4>Ph.D. tuition <small>3 years · 6 semesters (total 350,000 THB)</small></h4>
+      <table><thead><tr><th>Semester</th><th>Payment due</th><th>THB</th></tr></thead><tbody>
+        <tr><td>1/2026</td><td>1–15 July 2026</td><td class="n">75,000</td></tr>
+        <tr><td>2/2026</td><td>1–15 Jan 2027</td><td class="n">70,000</td></tr>
+        <tr><td>1/2027</td><td>1–15 July 2027</td><td class="n">65,000</td></tr>
+        <tr><td>2/2027</td><td>1–15 Jan 2028</td><td class="n">60,000</td></tr>
+        <tr><td>1/2028</td><td>1–15 July 2028</td><td class="n">55,000</td></tr>
+        <tr><td>2/2028</td><td>1–15 Jan 2029</td><td class="n">25,000</td></tr>
+        <tr class="tot"><td colspan="2">Total</td><td class="n">350,000</td></tr></tbody></table>
+    </div>
+  </div>
+
+  <div class="split">
+    <div>
+      <h4>How to apply</h4>
+      <ul>
+        <li>School / college transcripts and certificates</li>
+        <li>University transcripts and degree certificates</li>
+        <li>Evidence of English proficiency (Thai applicants)</li>
+        <li>Personal statement and up-to-date CV</li>
+      </ul>
+      <p style="margin:6px 0 0;font-size:13px;color:var(--muted)">The admissions team will acknowledge receipt and pass your application to the department for consideration.</p>
+    </div>
+    <div>
+      <h4>Admission fee</h4>
+      <div class="cards">
+        <div class="card"><b>M.A. — 500 THB</b><span>TMB Thanachart Bank<br>Account name: Mahachulalongkorn<br>Account no. <b>633-2-50868-5</b></span></div>
+        <div class="card"><b>Ph.D. — 1,000 THB</b><span>TMB Thanachart Bank<br>Account name: Mahachulalongkorn<br>Account no. <b>633-2-51757-9</b></span></div>
+      </div>
+      <p style="margin:6px 0 0;font-size:13px;color:var(--muted)">Please upload the payment slip in section 9 (Attachments).</p>
+    </div>
+  </div>
+</div>`;
+
+/* ---------- state ---------- */
+/* URL ของ Google Apps Script Web App มาจาก config.js — แอดมินเปลี่ยนเฉพาะเครื่องตัวเองได้ในเมนูเชื่อมต่อ */
+const API_DEFAULT = (window.APP_CONFIG && window.APP_CONFIG.API_URL) || "";
+
+let CFG = load(K.cfg, {logo:"", desc:"", labels:{}, extra:{}});
+CFG.labels = CFG.labels || {}; CFG.extra = CFG.extra || {};
+delete CFG.apiKey;                                   // รุ่นเก่าเก็บรหัสแอดมินไว้ในเครื่อง — ลบทิ้ง
+if(CFG.api === undefined || CFG.api === CFG._apiDefault) CFG.api = API_DEFAULT;   // ตาม config.js เสมอ เว้นแต่แอดมินตั้งเอง
+CFG._apiDefault = API_DEFAULT;
+let SUBS = load(K.subs, []);
+let FILES = {photo:"", sign:"", groups:{}};
+let LANG = localStorage.getItem("mcu_lang") || "both";
+let EDIT_LABELS = false;
+
+function load(k,d){ try{ const v=JSON.parse(localStorage.getItem(k)); return v===null?d:v; }catch(e){ return d; } }
+function save(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }
+  catch(e){ toast("⚠️ พื้นที่จัดเก็บเต็ม — ลองลดขนาด/จำนวนไฟล์แนบ"); return false; } }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function L(key, def){ return CFG.labels[key] !== undefined ? CFG.labels[key] : def; }
+function lblSpan(key, def, cls){ return `<span class="lbl${cls?" "+cls:""}" data-lbl="${key}">${esc(L(key,def))}</span>`; }
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),2600); }
+
+/* ---------- render ---------- */
+function allFields(sec){ return sec.fields.concat(CFG.extra[sec.id]||[]); }
+
+function fieldHTML(sec, f, custom){
+  const w = "f"+(f.w||12);
+  const lb = `<label class="lb">${lblSpan("f."+f.k+".th", f.th)}${lblSpan("f."+f.k+".en", f.en, "en")}</label>`;
+  let body = "";
+  if(f.type==="head"){
+    return `<div class="fld f12" data-fk="${f.k}" style="margin-top:6px">
+      <div style="font-weight:600;color:var(--g-700);border-bottom:1px solid var(--line);padding-bottom:4px">
+        ${lblSpan("f."+f.k+".th", f.th)} <small style="color:var(--muted);font-weight:400">${esc(L("f."+f.k+".en", f.en))}</small></div>
+      ${custom?delBtn(sec.id,f.k):""}</div>`;
   }
-  return '<div class="'+cls+'">'+lab+ctl+'</div>';
+  if(f.type==="radio" || f.type==="check"){
+    const type = f.type==="radio" ? "radio" : "checkbox";
+    body = `<div class="opts">` + (f.opts||[]).map((o,i)=>`
+      <label class="opt"><input type="${type}" name="${f.k}" data-k="${f.k}" value="${esc(o.th)}">
+      ${lblSpan("opt."+f.k+"."+i+".th", o.th)} <small>${esc(L("opt."+f.k+"."+i+".en", o.en))}</small></label>`).join("") + `</div>`;
+  } else if(f.type==="textarea"){
+    body = `<textarea data-k="${f.k}" rows="3"></textarea>`;
+  } else if(f.type==="id13"){
+    body = `<input type="text" class="id13" data-k="${f.k}" maxlength="13" inputmode="numeric" placeholder="- - - - - - - - - - - - -">`;
+  } else if(f.type==="idpass"){
+    body = `<input type="text" class="id13 idpass" data-k="${f.k}" maxlength="20" autocapitalize="characters"
+      placeholder="1234567890123  หรือ / or  AB1234567">
+      <div class="hint">ผู้สมัครชาวไทย: เลข 13 หลัก &nbsp;|&nbsp; ชาวต่างชาติ: เลขหนังสือเดินทาง พิมพ์ตัวอักษร A–Z ได้</div>`;
+  } else if(f.type==="files"){
+    body = `<div class="drop" data-drop="${f.k}"><b>คลิกเพื่อเลือกไฟล์ หรือลากไฟล์มาวางที่นี่</b><br>
+      <small>Click to choose files or drag &amp; drop</small>
+      <div class="hint">แนบได้หลายไฟล์ · รองรับ PDF, JPG, PNG, HEIC, DOCX — แนะนำไฟล์ละไม่เกิน 5 MB</div></div>
+      <input type="file" id="fi_${f.k}" data-fileinput="${f.k}" multiple hidden>
+      <div style="margin-top:8px"><button type="button" class="btn sm" data-addfile="${f.k}">＋ เพิ่มไฟล์ / Add more files</button>
+        <span class="hint" id="fc_${f.k}" style="margin-left:8px"></span></div>
+      <ul class="filelist" id="fl_${f.k}"></ul>`;
+  } else {
+    body = `<input type="text" data-k="${f.k}">`;
+  }
+  return `<div class="fld ${w}" data-fk="${f.k}">${lb}${body}${custom?delBtn(sec.id,f.k):""}</div>`;
 }
-function dl(id, arr){return '<datalist id="'+id+'">'+arr.map(function(o){return '<option value="'+esc(o)+'">';}).join('')+'</datalist>';}
+function delBtn(sid,k){ return `<div class="fld-tools noprint"><button type="button" class="btn sm danger" data-del="${sid}|${k}">ลบช่องนี้</button></div>`; }
 
-var $ = function(id){return document.getElementById(id);};
-var form = $('applyForm');
-$('yr').textContent = C.ACADEMIC_YEAR || '';
-$('maxMb').textContent = C.MAX_TOTAL_MB || 15;
-$('foot').textContent = C.CONTACT || '';
-$('sections').innerHTML = SECTIONS.map(function(s){
-  return '<section class="card" id="'+s.id+'"><h2>'+esc(s.title)+'</h2>'+(s.hint?'<p class="hint">'+esc(s.hint)+'</p>':'')+
-    '<div class="grid">'+s.fields.map(fieldHtml).join('')+'</div></section>';
-}).join('') + dl('provinces',PROVINCES) + dl('titleTh',TITLE_TH) + dl('titleEn',TITLE_EN) + dl('disab',['ไม่มี','มี (โปรดระบุ)']);
-var tocItems = SECTIONS.concat([{id:'sec-files',title:'ไฟล์แนบ'},{id:'sec-decl',title:'คำรับรอง'}]);
-$('toc').innerHTML = tocItems.map(function(s,i){return '<a href="#'+s.id+'">'+(i+1)+'. '+esc(s.title)+'</a>';}).join('');
-
-if (!C.OPEN) {
-  $('topNotice').innerHTML = '<div class="notice">ขณะนี้ปิดรับสมัคร โปรดติดตามประกาศของหลักสูตร</div>';
-  form.style.display='none'; $('toc').style.display='none';
-} else if (!C.APPS_SCRIPT_URL) {
-  $('topNotice').innerHTML = '<div class="notice err">ระบบยังไม่ได้เชื่อมต่อฐานข้อมูล (ผู้ดูแลยังไม่ได้ตั้งค่า APPS_SCRIPT_URL ใน config.js) — กรอกข้อมูลไว้ได้ แต่ยังส่งไม่ได้</div>';
+function secHTML(sec){
+  const custom = CFG.extra[sec.id]||[];
+  const inner = sec.fields.map(f=>fieldHTML(sec,f,false)).join("")
+              + custom.map(f=>fieldHTML(sec,f,true)).join("");
+  return `<section class="sec" id="${sec.id}">
+    <div class="sec-head"><div class="sec-no">${sec.no}</div>
+      <div><h3>${lblSpan("sec."+sec.id+".th", sec.th)}</h3>
+      <div class="en">${lblSpan("sec."+sec.id+".en", sec.en)}</div></div></div>
+    <div class="sec-body"><div class="grid">${inner}</div>
+      <button type="button" class="btn sm addfld noprint" data-add="${sec.id}">＋ เพิ่มช่องกรอกในหัวข้อนี้</button>
+    </div></section>`;
 }
 
-// ── ค่าที่อ่าน/เขียนในฟอร์ม ──
-var KEYS = []; SECTIONS.forEach(function(s){s.fields.forEach(function(f){ if (f.k) KEYS.push(f); });});
-function readFields(){
-  var o = {};
-  KEYS.forEach(function(f){
-    if (f.checks) {
-      var v = [].slice.call(form.querySelectorAll('input[name="'+f.k+'"]:checked')).map(function(x){return x.value;});
-      var other = form.elements[f.k+'_other'].value.trim(); if (other) v.push(other);
-      o[f.k] = v.join(', ');
-    } else o[f.k] = (form.elements[f.k].value||'').trim();
+function renderForm(){
+  document.getElementById("formRoot").innerHTML = SCHEMA.map(secHTML).join("");
+  bindDynamic();
+  applyLang();
+}
+
+/* ---------- values ---------- */
+function collect(){
+  const v = {};
+  document.querySelectorAll("[data-k]").forEach(el=>{
+    const k = el.dataset.k;
+    if(el.type==="checkbox"){ if(!Array.isArray(v[k])) v[k]=[]; if(el.checked) v[k].push(el.value); }
+    else if(el.type==="radio"){ if(el.checked) v[k]=el.value; else if(v[k]===undefined) v[k]=v[k]||""; }
+    else v[k] = el.value;
   });
-  return o;
+  return v;
 }
-function writeFields(o){
-  KEYS.forEach(function(f){
-    if (!(f.k in o)) return;
-    if (f.checks) {
-      var vals = String(o[f.k]||'').split(', ');
-      [].forEach.call(form.querySelectorAll('input[name="'+f.k+'"]'), function(x){x.checked = vals.indexOf(x.value)>=0;});
-    } else form.elements[f.k].value = o[f.k];
+function apply(v){
+  if(!v) return;
+  document.querySelectorAll("[data-k]").forEach(el=>{
+    const k=el.dataset.k, val=v[k];
+    if(el.type==="checkbox") el.checked = Array.isArray(val) && val.includes(el.value);
+    else if(el.type==="radio") el.checked = (val===el.value);
+    else if(val!==undefined) el.value = val;
+  });
+}
+function clearForm(){
+  document.querySelectorAll("[data-k]").forEach(el=>{
+    if(el.type==="checkbox"||el.type==="radio") el.checked=false; else el.value="";
+  });
+  FILES={photo:"",sign:"",groups:{}}; normalizeFiles();
+  paintPhoto(); paintSign(); paintAttach();
+}
+
+/* ---------- images / files ---------- */
+function readFile(file, cb){ const r=new FileReader(); r.onload=()=>cb(r.result); r.readAsDataURL(file); }
+function shrink(file, max, cb){
+  if(!/^image\//.test(file.type)) return readFile(file, cb);
+  readFile(file, d=>{
+    const img=new Image();
+    img.onload=()=>{
+      let {width:w, height:h}=img;
+      const s=Math.min(1, max/Math.max(w,h));
+      const c=document.createElement("canvas");
+      c.width=Math.round(w*s); c.height=Math.round(h*s);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      cb(c.toDataURL("image/jpeg",0.85));
+    };
+    img.onerror=()=>cb(d);
+    img.src=d;
+  });
+}
+function paintPhoto(){
+  const img=document.getElementById("photoImg"), ph=document.getElementById("photoPh");
+  if(FILES.photo){ img.src=FILES.photo; img.style.display="block"; ph.style.display="none"; }
+  else { img.removeAttribute("src"); img.style.display="none"; ph.style.display="block"; }
+}
+function paintLogo(){
+  const img=document.getElementById("logoImg"), ph=document.getElementById("logoPh"), mini=document.getElementById("miniLogo");
+  if(CFG.logo){ img.src=CFG.logo; img.style.display="block"; ph.style.display="none"; mini.src=CFG.logo; mini.style.display="block"; }
+  else { img.style.display="none"; ph.style.display="block"; mini.style.display="none"; }
+}
+function paintSign(){
+  const ul=document.getElementById("signList");
+  ul.innerHTML = FILES.sign ? `<li><img src="${FILES.sign}"><span class="nm">ลายเซ็นผู้สมัคร / Signature</span>
+    <button type="button" class="btn sm danger noprint" id="signDel">ลบ</button></li>` : "";
+  const b=document.getElementById("signDel"); if(b) b.onclick=()=>{FILES.sign=""; paintSign();};
+}
+function fileGroups(){ return SCHEMA.flatMap(s=>allFields(s)).filter(f=>f.type==="files").map(f=>f.k); }
+function grp(k){ FILES.groups=FILES.groups||{}; FILES.groups[k]=FILES.groups[k]||[]; return FILES.groups[k]; }
+function paintAttach(){ fileGroups().forEach(paintGroup); }
+function paintGroup(k){
+  const ul=document.getElementById("fl_"+k); if(!ul) return;
+  const list=grp(k);
+  ul.innerHTML = list.map((f,i)=>`<li>
+    ${/^image\//.test(f.type)?`<img src="${f.data}">`:`<span style="font-size:22px">📄</span>`}
+    <span class="nm">${esc(f.name)}</span><span class="sz">${(f.size/1024).toFixed(0)} KB</span>
+    <a class="btn sm noprint" href="${f.data}" download="${esc(f.name)}">ดาวน์โหลด</a>
+    <button type="button" class="btn sm danger noprint" data-rmfile="${i}">ลบ</button></li>`).join("");
+  ul.querySelectorAll("[data-rmfile]").forEach(b=>b.onclick=()=>{ list.splice(+b.dataset.rmfile,1); paintGroup(k); });
+  const c=document.getElementById("fc_"+k);
+  if(c) c.textContent = list.length ? `แนบแล้ว ${list.length} ไฟล์ / ${list.length} file(s) attached` : "";
+}
+/* รวมทุกกลุ่มเป็นรายการเดียวสำหรับส่งขึ้นชีต (ใส่คำนำหน้าให้รู้ว่ามาจากช่องไหน) */
+function flatFiles(){
+  const out=[];
+  fileGroups().forEach(k=>{
+    const tag = k==="files" ? "" : (k.toUpperCase()+"_");
+    grp(k).forEach(f=>out.push(Object.assign({},f,{name:tag+f.name, group:k})));
+  });
+  return out;
+}
+function normalizeFiles(){                      // รองรับข้อมูลเก่าที่เก็บเป็น FILES.attach
+  FILES.groups=FILES.groups||{};
+  if(Array.isArray(FILES.attach)&&FILES.attach.length&&!FILES.groups.files) FILES.groups.files=FILES.attach;
+  fileGroups().forEach(k=>grp(k));
+}
+
+/* ---------- dynamic bindings ---------- */
+function bindDynamic(){
+  normalizeFiles();
+  document.querySelectorAll("[data-fileinput]").forEach(inp=>{
+    const k=inp.dataset.fileinput;
+    const drop=document.querySelector(`[data-drop="${k}"]`);
+    if(drop){
+      drop.onclick=()=>inp.click();
+      drop.ondragover=e=>{e.preventDefault(); drop.style.background="var(--g-100)";};
+      drop.ondragleave=()=>drop.style.background="";
+      drop.ondrop=e=>{e.preventDefault(); drop.style.background=""; addFiles(k,e.dataTransfer.files);};
+    }
+    inp.onchange=()=>{ addFiles(k,inp.files); inp.value=""; };   // value="" ทำให้เลือกไฟล์เดิมซ้ำได้
+  });
+  document.querySelectorAll("[data-addfile]").forEach(b=>b.onclick=()=>document.getElementById("fi_"+b.dataset.addfile).click());
+  // เลขบัตร/พาสปอร์ต: ตัวเลขและตัวอักษร A–Z (พาสปอร์ตต่างชาติต้องมีตัวอักษร)
+  document.querySelectorAll("input.idpass").forEach(inp=>{
+    inp.oninput=()=>{
+      const pos=inp.selectionStart, before=inp.value;
+      const clean=before.replace(/[^0-9A-Za-z\- ]/g,"").toUpperCase();
+      if(clean!==before){ inp.value=clean; try{ inp.setSelectionRange(pos-1,pos-1); }catch(e){} }
+    };
+  });
+  // copy address
+  const same=document.querySelector('[data-k="c_same"]');
+  if(same) same.onchange=()=>{
+    if(!same.checked) return;
+    const map={r_no:"c_no",r_moo:"c_moo",r_village:"c_village",r_soi:"c_soi",r_road:"c_road",
+      r_tambon:"c_tambon",r_amphoe:"c_amphoe",r_prov:"c_prov",r_zip:"c_zip",r_tel:"c_tel",r_fax:"c_fax",r_email:"c_email"};
+    Object.entries(map).forEach(([a,b])=>{
+      const s=document.querySelector(`[data-k="${a}"]`), d=document.querySelector(`[data-k="${b}"]`);
+      if(s&&d) d.value=s.value;
+    });
+    toast("คัดลอกที่อยู่เรียบร้อย / Address copied");
+  };
+  // admin: delete / add field
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    const [sid,k]=b.dataset.del.split("|");
+    if(!confirm("ลบช่องนี้ออกจากฟอร์ม?")) return;
+    CFG.extra[sid]=(CFG.extra[sid]||[]).filter(f=>f.k!==k); saveCfg(); renderForm(); applyAdmin();
+  });
+  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addFieldDialog(b.dataset.add));
+  bindLabelEditing();
+}
+function addFiles(k, list){
+  [...list].forEach(file=>{
+    shrink(file, 1400, data=>{
+      grp(k).push({name:file.name, type:file.type, size:file.size, data});
+      paintGroup(k);
+      toast("เพิ่มไฟล์ "+file.name+" แล้ว");
+    });
+  });
+}
+function addFieldDialog(sid){
+  const th=prompt("ชื่อช่อง (ภาษาไทย):"); if(!th) return;
+  const en=prompt("ชื่อช่อง (ภาษาอังกฤษ):","")||"";
+  const type=(prompt("ชนิด: text / textarea / radio / check / head","text")||"text").trim();
+  const w=parseInt(prompt("ความกว้าง 1–12 (12 = เต็มบรรทัด)","6"),10)||6;
+  let opts;
+  if(type==="radio"||type==="check"){
+    const s=prompt("ตัวเลือก คั่นด้วยเครื่องหมายจุลภาค เช่น  ใช่,ไม่ใช่","ใช่,ไม่ใช่")||"";
+    opts=s.split(",").map(x=>({th:x.trim(),en:x.trim()})).filter(x=>x.th);
+  }
+  const k="x_"+Date.now().toString(36);
+  CFG.extra[sid]=CFG.extra[sid]||[];
+  CFG.extra[sid].push({k,th,en,type,w,opts});
+  saveCfg(); renderForm(); applyAdmin(); toast("เพิ่มช่องแล้ว / Field added");
+}
+
+/* ---------- label editing (admin) ---------- */
+function bindLabelEditing(){
+  document.querySelectorAll(".lbl").forEach(el=>{
+    el.setAttribute("contenteditable", EDIT_LABELS ? "true" : "false");
+    el.onblur=()=>{ if(!EDIT_LABELS) return;
+      CFG.labels[el.dataset.lbl]=el.textContent.trim(); saveCfg(); };
+    el.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); el.blur(); } };
   });
 }
 
-// ── ร่างอัตโนมัติ ──
-function saveDraft(){ try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(readFields())); }catch(e){} }
-try { var dr = JSON.parse(localStorage.getItem(DRAFT_KEY)||'null'); if (dr) writeFields(dr); } catch(e){}
-var t; form.addEventListener('input', function(e){
-  if (e.target.classList) e.target.classList.remove('invalid');
-  clearTimeout(t); t = setTimeout(saveDraft, 400); updateToc();
-});
-$('clearBtn').onclick = function(){
-  if (!confirm('ล้างข้อมูลที่กรอกทั้งหมด?')) return;
-  try{localStorage.removeItem(DRAFT_KEY);}catch(e){} location.reload();
+/* ---------- program description (bilingual) ---------- */
+function paintDesc(){
+  document.getElementById("descTh").innerHTML = CFG.desc   ? CFG.desc   : DEFAULT_DESC_TH;
+  document.getElementById("descEn").innerHTML = CFG.descEn ? CFG.descEn : DEFAULT_DESC_EN;
+  applyLang();
+}
+
+/* ---------- language ---------- */
+function applyLang(){
+  const showTh = LANG!=="en", showEn = LANG!=="th";
+  const dTh=document.getElementById("descTh"), dEn=document.getElementById("descEn");
+  if(dTh) dTh.style.display = showTh?"":"none";
+  if(dEn){ dEn.style.display = showEn?"":"none";
+    dEn.style.borderTop = (showTh&&showEn)?"1px dashed var(--line)":"none"; }
+  document.querySelectorAll('.lbl[data-lbl$=".en"], .sec-head .en, .lb .en').forEach(e=>e.style.display = showEn?"":"none");
+  document.querySelectorAll('.opt small').forEach(e=>e.style.display = showEn?"":"none");
+  document.getElementById("btnLang").textContent = LANG==="both"?"TH / EN":(LANG==="th"?"ไทย":"English");
+  try{ localStorage.setItem("mcu_lang",LANG); }catch(e){}
+}
+
+/* ---------- admin (ตรวจรหัสกับเซิร์ฟเวอร์ ไม่มีรหัสฝังในหน้าเว็บ) ---------- */
+function adminKey(){ try{ return sessionStorage.getItem("mcu_admin_key")||window._admKey||""; }catch(e){ return window._admKey||""; } }
+function isAdmin(){ return !!adminKey(); }
+function setAdmin(key){ window._admKey=key||""; try{ key?sessionStorage.setItem("mcu_admin_key",key):sessionStorage.removeItem("mcu_admin_key"); }catch(e){} }
+function applyAdmin(){
+  document.body.classList.toggle("admin", isAdmin());
+  document.getElementById("modePill").textContent = isAdmin()? "โหมดแอดมิน / Admin" : "โหมดผู้สมัคร / Applicant";
+  document.getElementById("modePill").classList.toggle("on", isAdmin());
+  document.getElementById("subCount").textContent = SUBS.length;
+  if(!isAdmin()){ EDIT_LABELS=false; }
+  bindLabelEditing();
+}
+function openModal(title, html){
+  document.getElementById("mTitle").textContent=title;
+  document.getElementById("mBody").innerHTML=html;
+  document.getElementById("mask").classList.add("show");
+}
+function closeModal(){ document.getElementById("mask").classList.remove("show"); }
+
+/* ---------- Google Sheets (Apps Script Web App) ---------- */
+function labelMap(){
+  const m={};
+  SCHEMA.forEach(s=>allFields(s).forEach(f=>{ m[f.k]=L("f."+f.k+".th",f.th); }));
+  ["sign_name","sign_paren","sign_day","sign_month","sign_year"].forEach(k=>{
+    const el=document.querySelector(`[data-lbl="f.${k}.th"]`); m[k]= el?el.textContent.trim():k;
+  });
+  return m;
+}
+/* หน้านี้ถูกเสิร์ฟจาก Apps Script เอง หรือจาก GitHub Pages */
+const INLINE = (typeof google!=="undefined" && google.script && google.script.run);
+function gsRun(payload){
+  return new Promise((resolve,reject)=>{
+    google.script.run
+      .withSuccessHandler(r=>{ try{ resolve(typeof r==="string"?JSON.parse(r):r); }catch(e){ resolve({ok:false,error:"bad response"}); } })
+      .withFailureHandler(e=>reject(e))
+      .apiCallJson(JSON.stringify(payload));
+  });
+}
+async function apiCall(payload){
+  if(INLINE) return gsRun(payload);                        // ไม่ต้องผ่าน CORS
+  if(!CFG.api) throw new Error("ยังไม่ได้ตั้งค่า URL ของ Google Apps Script");
+  const res = await fetch(CFG.api, {
+    method:"POST", redirect:"follow",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},   // เลี่ยง CORS preflight
+    body: JSON.stringify(payload)
+  });
+  return await res.json();
+}
+
+/* ---- การตั้งค่าส่วนกลาง: ดึงจากเซิร์ฟเวอร์ตอนเปิดหน้า / ส่งขึ้นเมื่อแอดมินแก้ ---- */
+const CFG_KEYS = ["logo","desc","descEn","labels","extra"];
+async function pullConfig(){
+  if(!INLINE && !CFG.api) return;
+  try{
+    const j = await apiCall({action:"getcfg"});
+    if(!j || !j.ok || !j.cfg) return;
+    const remote = JSON.parse(j.cfg);
+    let changed=false;
+    CFG_KEYS.forEach(k=>{ if(remote[k]!==undefined){ CFG[k]=remote[k]; changed=true; } });
+    if(changed){ save(K.cfg,CFG); paintLogo(); paintDesc(); renderForm(); applyAdmin(); }
+  }catch(e){ /* ออฟไลน์ก็ใช้ค่าที่มีในเครื่องต่อไปได้ */ }
+}
+let pushTimer=null;
+function pushConfig(){
+  if(!isAdmin() || (!INLINE && !CFG.api)) return Promise.resolve(null);
+  const payload={}; CFG_KEYS.forEach(k=>{ if(CFG[k]!==undefined) payload[k]=CFG[k]; });
+  return apiCall({action:"setcfg", key:adminKey(), cfg:JSON.stringify(payload)})
+    .then(j=>{ const el=document.getElementById("cfgStat");
+      if(el) el.textContent = (j&&j.ok) ? "☁️ เผยแพร่แล้ว" : "⚠️ เผยแพร่ไม่สำเร็จ"; return j; });
+}
+function saveCfg(){                       // บันทึกในเครื่อง + ส่งขึ้นเซิร์ฟเวอร์แบบหน่วงเวลา
+  save(K.cfg,CFG);
+  clearTimeout(pushTimer);
+  pushTimer=setTimeout(()=>{ pushConfig(); }, 1500);
+}
+async function sendToSheet(rec){
+  return apiCall({ action:"submit", id:rec.id, ts:rec.ts, values:rec.values, labels:labelMap(), files:rec.files });
+}
+async function syncPending(){
+  const wait = SUBS.filter(s=>!s.synced);
+  if(!INLINE && !CFG.api) return toast("ยังไม่ได้เชื่อมต่อ Google Sheets");
+  if(!wait.length) return toast("ซิงก์ครบทุกใบแล้ว ✓");
+  toast("กำลังซิงก์ "+wait.length+" ใบ...");
+  let ok=0;
+  for(const r of wait){
+    try{ const j=await sendToSheet(r); if(j.ok){ r.synced=true; r.folder=j.folder; ok++; } }catch(e){}
+  }
+  save(K.subs,SUBS); toast("ซิงก์สำเร็จ "+ok+"/"+wait.length+" ใบ"); showSubs();
+}
+function apiSettings(){
+  openModal("เชื่อมต่อ Google Sheets / Connect Google Sheets", `
+    <p class="hint">ค่าเริ่มต้นมาจากไฟล์ <b>config.js</b> ใน GitHub (มีผลกับผู้สมัครทุกคน) —
+    ช่องนี้เปลี่ยนได้เฉพาะเบราว์เซอร์ของแอดมินเครื่องนี้ ใช้ทดสอบ URL ใหม่ก่อนแก้ config.js</p>
+    <label class="lb">Web App URL <span class="en">ลงท้ายด้วย /exec</span></label>
+    <input type="text" id="apiUrl" placeholder="https://script.google.com/macros/s/AKfy.../exec" value="${esc(CFG.api||"")}">
+    <div style="margin-top:8px" class="hint">สถานะ: <b id="apiStat">${CFG.api?"ตั้งค่าแล้ว":"ยังไม่ได้เชื่อมต่อ"}</b>
+      &nbsp;|&nbsp; ใบสมัครในเครื่องนี้ที่ยังไม่ได้ซิงก์: <b>${SUBS.filter(s=>!s.synced).length}</b></div>
+    <div style="margin-top:14px;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">
+      <span style="display:flex;gap:8px">
+        <button class="btn sm" id="apiTest">🔌 ทดสอบการเชื่อมต่อ</button>
+        <button class="btn sm" id="apiSync">☁️ ซิงก์ใบที่ค้าง</button>
+        <button class="btn sm" id="apiDefault">↺ ใช้ค่าจาก config.js</button></span>
+      <span style="display:flex;gap:8px">
+        <button class="btn ghost" id="apiCancel">ปิด</button>
+        <button class="btn primary" id="apiSave">บันทึก</button></span></div>`);
+  const g=id=>document.getElementById(id);
+  g("apiCancel").onclick=closeModal;
+  g("apiSave").onclick=()=>{ CFG.api=g("apiUrl").value.trim(); save(K.cfg,CFG); closeModal(); applyAdmin();
+    toast(CFG.api?"บันทึกการเชื่อมต่อแล้ว":"ปิดการเชื่อมต่อแล้ว"); };
+  g("apiDefault").onclick=()=>{ CFG.api=API_DEFAULT; save(K.cfg,CFG); closeModal(); toast("กลับไปใช้ URL จาก config.js แล้ว"); };
+  g("apiSync").onclick=()=>{ CFG.api=g("apiUrl").value.trim(); save(K.cfg,CFG); closeModal(); syncPending(); };
+  g("apiTest").onclick=async()=>{
+    const url=g("apiUrl").value.trim(); if(!url) return toast("ใส่ URL ก่อน");
+    g("apiStat").textContent="กำลังทดสอบ...";
+    const old=CFG.api; CFG.api=url;
+    try{ const j=await apiCall({action:"ping"});
+      g("apiStat").textContent = j.ok ? "✅ เชื่อมต่อสำเร็จ" : ("❌ "+(j.error||"ไม่สำเร็จ"));
+    }catch(e){ g("apiStat").textContent="❌ ต่อไม่ได้ — ตรวจสอบว่า Deploy แบบ Web app / Anyone แล้ว"; }
+    CFG.api=old;
+  };
+}
+
+/* ---------- ใบสมัครฉบับพิมพ์ (รองรับมือถือทุกระบบ) ---------- */
+function printDocHTML(appId){
+  const v=collect(), meta=fieldMeta();
+  const secs=SCHEMA.map(sec=>{
+    const rows=allFields(sec).filter(f=>f.type!=="head"&&f.type!=="files").map(f=>{
+      let val=v[f.k]; if(Array.isArray(val)) val=val.join(", ");
+      if(val===undefined||String(val).trim()==="") return "";
+      return `<tr><td class="k">${esc(L("f."+f.k+".th",f.th))}</td><td class="v">${esc(val)}</td></tr>`;
+    }).join("");
+    return rows ? `<div class="pv-sec"><h3>${esc(sec.no)}. ${esc(L("sec."+sec.id+".th",sec.th))} — ${esc(L("sec."+sec.id+".en",sec.en))}</h3>
+      <table class="pv-tbl">${rows}</table></div>` : "";
+  }).join("");
+  const files=flatFiles();
+  const fileRows = files.length ? `<div class="pv-sec"><h3>เอกสารแนบ / Attachments (${files.length})</h3>
+    <table class="pv-tbl">${files.map((f,i)=>`<tr><td class="k">${i+1}.</td><td class="v">${esc(f.name)} <small style="color:#888">(${(f.size/1024).toFixed(0)} KB)</small></td></tr>`).join("")}</table></div>` : "";
+  const name=[v.pre_th,v.fname_th,v.chaya,v.lname_th].filter(Boolean).join(" ")||"—";
+  return `<div class="pv-doc">
+    <div class="pv-head">
+      ${CFG.logo?`<img class="logo" src="${CFG.logo}">`:""}
+      <div>
+        <h1>${esc(L("txt.title1","ใบสมัครเรียน หลักสูตรบัณฑิตศึกษา"))}<br>
+          <span style="font-size:15px;font-weight:500">${esc(L("txt.title2","สาขาวิชาพุทธจิตวิทยา ระดับปริญญาโท – ปริญญาเอก"))}</span></h1>
+        <div class="sub">${esc(L("txt.title3","ภาควิชาจิตวิทยา คณะมนุษยศาสตร์ มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย"))}</div>
+        <div class="pv-meta">ผู้สมัคร / Applicant: <b>${esc(name)}</b>
+          ${appId?` &nbsp;|&nbsp; รหัสใบสมัคร / ID: <b>${esc(appId)}</b>`:""}
+          &nbsp;|&nbsp; พิมพ์เมื่อ ${new Date().toLocaleString("th-TH")}</div>
+      </div>
+      ${FILES.photo?`<img class="photo" src="${FILES.photo}">`:""}
+    </div>
+    ${secs}${fileRows}
+    <div class="pv-sec">
+      <h3>การรับรอง / Certification</h3>
+      <p style="font-size:13px;margin:6px 0">${esc(L("txt.certify","ขอรับรองว่าข้อความดังกล่าวข้างต้นเป็นความจริงทุกประการ"))}</p>
+      <div class="pv-sign">
+        <div>ลงชื่อผู้สมัคร / Signature<br>
+          ${FILES.sign?`<img src="${FILES.sign}">`:`<span class="pv-line"></span>`}
+          <div>( ${esc(v.sign_paren||v.sign_name||"")} )</div></div>
+        <div>วันที่ / Date<br><span class="pv-line">&nbsp;${esc([v.sign_day,v.sign_month,v.sign_year].filter(Boolean).join(" / "))}</span></div>
+      </div>
+    </div>
+    <p style="font-size:11.5px;color:#888;margin-top:18px">${esc(L("txt.note","เขียนด้วยตัวบรรจง (ถ้ามีการเปลี่ยนชื่อ-สกุลให้แนบใบสำคัญนั้นด้วย)"))}</p>
+  </div>`;
+}
+function openPrintView(appId){
+  const doc=printDocHTML(appId);
+  document.getElementById("printRoot").innerHTML=`
+    <div class="pv-toolbar noprint">
+      <button type="button" class="btn primary sm" id="pvPrint">🖨️ พิมพ์ / บันทึก PDF</button>
+      <button type="button" class="btn sm" id="pvSave">⬇️ บันทึกเป็นไฟล์</button>
+      <button type="button" class="btn sm ghost" id="pvClose">✕ ปิด</button>
+      <span class="hint" style="margin-left:auto">มือถือ: ถ้ากดพิมพ์แล้วไม่ขึ้น ให้ใช้เมนูแชร์ของเบราว์เซอร์ → พิมพ์ / Print</span>
+    </div>${doc}`;
+  document.body.classList.add("printview");
+  window.scrollTo(0,0);
+  document.getElementById("pvClose").onclick=()=>document.body.classList.remove("printview");
+  document.getElementById("pvPrint").onclick=()=>{ try{ window.print(); }catch(e){ toast("กรุณาใช้เมนูของเบราว์เซอร์ → พิมพ์"); } };
+  document.getElementById("pvSave").onclick=()=>{
+    const css=[...document.querySelectorAll("style")].map(s=>s.textContent).join("\n");
+    const html=`<!DOCTYPE html><html lang="th"><head><meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>ใบสมัคร ${esc(appId||"")}</title><style>${css}</style></head>
+      <body class="printview">${doc}<script>setTimeout(function(){window.print();},600);<\/script></body></html>`;
+    const b=new Blob([html],{type:"text/html;charset=utf-8"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(b);
+    a.download="ใบสมัคร-"+(appId||"application")+".html"; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    toast("บันทึกไฟล์แล้ว — เปิดไฟล์นี้แล้วสั่งพิมพ์ได้ทุกอุปกรณ์");
+  };
+}
+
+/* ---------- ลิงก์แชร์ให้ผู้สมัคร (= ที่อยู่ของหน้านี้บน GitHub Pages) ---------- */
+function shareLink(){
+  const url = INLINE ? (CFG.api||"") : (location.origin + location.pathname);
+  const ready = /^https:\/\//.test(url);
+  openModal("ลิงก์แชร์ให้ผู้สมัคร / Share link", `
+    <p class="hint">ส่งลิงก์นี้ให้ผู้สมัครเปิดกรอกได้ทันที (มือถือ/คอมพิวเตอร์) ไม่ต้องล็อกอิน ข้อมูลจะเข้า Google Sheets โดยตรง
+    &nbsp;|&nbsp; Send this link to applicants — no sign-in needed; submissions go straight into your sheet.</p>
+    ${ready?`
+      <label class="lb">ลิงก์ใบสมัคร / Application link</label>
+      <input type="text" id="shareUrl" readonly value="${esc(url)}" style="font-size:13.5px">
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" id="shareCopy">📋 คัดลอกลิงก์</button>
+        <button class="btn" id="sharePublish">☁️ เผยแพร่เนื้อหาล่าสุด</button>
+      </div>
+      <div class="note-box" style="margin-top:16px">
+        <b>การแก้ข้อความ/โลโก้/รายละเอียดหลักสูตร</b> ในโหมดแอดมินจะเผยแพร่ให้ผู้สมัครทุกคนเห็นอัตโนมัติ
+        (เก็บที่ชีตซ่อน <code>_Config</code>) ไม่ต้องแก้ไฟล์บน GitHub
+      </div>`
+    :`<div class="note-box"><b>ยังสร้างลิงก์ไม่ได้</b> — เปิดหน้านี้จากลิงก์ GitHub Pages (https://...) แล้วกลับมาที่เมนูนี้</div>`}
+  `);
+  if(!ready) return;
+  document.getElementById("shareCopy").onclick=()=>{
+    const i=document.getElementById("shareUrl"); i.select();
+    navigator.clipboard.writeText(i.value).then(()=>toast("คัดลอกลิงก์แล้ว ✓")).catch(()=>{ document.execCommand("copy"); toast("คัดลอกลิงก์แล้ว ✓"); });
+  };
+  document.getElementById("sharePublish").onclick=async()=>{
+    toast("กำลังเผยแพร่เนื้อหา...");
+    try{ const j=await pushConfig(); toast(j&&j.ok?"เผยแพร่เนื้อหาให้ทุกคนเห็นแล้ว ✓":"เผยแพร่ไม่สำเร็จ"+(j&&j.error?": "+j.error:"")); }
+    catch(e){ toast("เผยแพร่ไม่สำเร็จ — ตรวจสอบการเชื่อมต่อ"); }
+  };
+}
+
+/* ---------- submissions ---------- */
+function submitForm(){
+  const v=collect();
+  const need=[["fname_th","ชื่อ"],["lname_th","นามสกุล"]];
+  const miss=need.filter(([k])=>!String(v[k]||"").trim());
+  if(miss.length){ toast("กรุณากรอก: "+miss.map(m=>m[1]).join(", "));
+    const el=document.querySelector(`[data-k="${miss[0][0]}"]`); if(el){el.focus();el.scrollIntoView({block:"center",behavior:"smooth"});} return; }
+  const rec={ id:"APP"+Date.now(), ts:new Date().toISOString(), values:v, synced:false,
+    files:{ photo:FILES.photo, sign:FILES.sign, attach:flatFiles(), groups:JSON.parse(JSON.stringify(FILES.groups||{})) } };
+  SUBS.push(rec);
+  if(!save(K.subs,SUBS)){ SUBS.pop(); }            // เครื่องเต็ม: ไม่เก็บสำเนาในเครื่อง แต่ยังส่งขึ้นระบบได้
+  try{ localStorage.removeItem(K.draft); }catch(e){}
+  document.getElementById("subCount").textContent=SUBS.length;
+  openModal("ส่งใบสมัคร / Submit application", `
+    <div style="text-align:center;padding:20px">
+      <div style="font-size:52px" id="subIcon">⏳</div>
+      <h2 style="color:var(--g-700);margin:8px 0" id="subHead">กำลังส่งใบสมัครเข้าระบบ…<br>
+        <small style="font-size:15px;font-weight:400;color:var(--muted)">Sending your application — please don't close this page</small></h2>
+      <p>รหัสใบสมัคร / Application ID: <b>${rec.id}</b></p>
+      <p id="syncStat" style="font-size:14px;color:var(--muted)"></p>
+      <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn primary" id="subRetry" style="display:none">🔄 ส่งอีกครั้ง / Retry</button>
+        <button class="btn" onclick="closeModal();openPrintView('${rec.id}')">🖨️ พิมพ์ใบสมัคร / Print · PDF</button>
+        <button class="btn" onclick="downloadOne('${rec.id}')">⬇️ ดาวน์โหลด JSON</button>
+      </div></div>`);
+  trySend(rec);
+}
+/* ส่งเข้าชีต — ถ้าไม่สำเร็จ ผู้สมัครกด "ส่งอีกครั้ง" ได้เอง
+   (ใบที่ค้างอยู่ในเครื่องผู้สมัคร แอดมินซิงก์ให้ไม่ได้ เพราะอยู่คนละเครื่อง) */
+function trySend(rec){
+  const st=document.getElementById("syncStat"), head=document.getElementById("subHead"),
+        icon=document.getElementById("subIcon"), retry=document.getElementById("subRetry");
+  const fail=msg=>{
+    icon.textContent="⚠️";
+    head.innerHTML=`ยังส่งใบสมัครเข้าระบบไม่สำเร็จ<br><small style="font-size:15px;font-weight:400;color:var(--muted)">Your application has NOT been received yet</small>`;
+    st.innerHTML=esc(msg)+`<br>ข้อมูลยังอยู่ในเครื่องนี้ — กด <b>ส่งอีกครั้ง</b> เมื่ออินเทอร์เน็ตพร้อม
+      หรือดาวน์โหลด JSON แล้วส่งให้เจ้าหน้าที่หลักสูตร`;
+    retry.style.display=""; retry.disabled=false;
+    retry.onclick=()=>{ retry.disabled=true; icon.textContent="⏳"; st.textContent="กำลังส่งอีกครั้ง… / Retrying…"; go(); };
+  };
+  const go=()=>{
+    if(!INLINE && !CFG.api) return fail("ระบบยังไม่ได้เชื่อมต่อฐานข้อมูล (config.js ไม่มี API_URL)");
+    st.textContent="☁️ กำลังอัปโหลดข้อมูลและไฟล์แนบ… / Uploading…";
+    sendToSheet(rec).then(j=>{
+      if(j && j.ok){
+        rec.synced=true; rec.folder=j.folder; save(K.subs,SUBS);
+        icon.textContent="🎉"; retry.style.display="none";
+        head.innerHTML=`ส่งใบสมัครเรียบร้อยแล้ว<br><small style="font-size:15px;font-weight:400;color:var(--muted)">Your application has been received</small>`;
+        st.innerHTML="✅ บันทึกเข้าระบบของหลักสูตรแล้ว กรุณาบันทึกรหัสใบสมัครไว้อ้างอิง และพิมพ์ใบสมัครเก็บไว้"+
+          "<br><small>Saved. Please keep your Application ID and print a copy for your records.</small>";
+      } else fail("ส่งไม่สำเร็จ: "+((j&&j.error)||"unknown error"));
+    }).catch(()=>fail("เชื่อมต่ออินเทอร์เน็ต/ระบบรับสมัครไม่ได้ / Network error"));
+  };
+  go();
+}
+function downloadJSON(obj, name){
+  const b=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function downloadOne(id){ const r=SUBS.find(s=>s.id===id); if(r) downloadJSON(r, r.id+".json"); }
+function fieldMeta(){
+  const m={};
+  SCHEMA.forEach(s=>allFields(s).forEach(f=>m[f.k]={th:L("f."+f.k+".th",f.th), en:L("f."+f.k+".en",f.en), sec:L("sec."+s.id+".th",s.th)}));
+  ["sign_name","sign_paren","sign_day","sign_month","sign_year"].forEach(k=>{
+    const el=document.querySelector(`[data-lbl="f.${k}.th"]`);
+    m[k]={th: el?el.textContent:k, en:"", sec:"การรับรองและลงชื่อ"};
+  });
+  return m;
+}
+function exportCsv(){
+  if(!SUBS.length) return toast("ยังไม่มีใบสมัคร");
+  const meta=fieldMeta();
+  const keys=[...new Set(SUBS.flatMap(s=>Object.keys(s.values)))];
+  const head=["id","submitted_at",...keys.map(k=>(meta[k]?meta[k].th:k))];
+  const rows=SUBS.map(s=>[s.id,s.ts,...keys.map(k=>{
+    const v=s.values[k]; return Array.isArray(v)?v.join(" | "):(v==null?"":v);
+  })]);
+  const csv="﻿"+[head,...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  const b=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="mcu-applications.csv"; a.click();
+}
+function showSubs(){
+  if(!SUBS.length) return openModal("ใบสมัครในเครื่องนี้", `<div class="empty">ยังไม่มีใบสมัครในเครื่องนี้ / No applications on this device<br>
+    <small>ใบสมัครทั้งหมดของผู้สมัครทุกคนดูได้ที่ Google Sheet ของหลักสูตร</small></div>`);
+  const rows=SUBS.slice().reverse().map(s=>{
+    const v=s.values;
+    return `<tr>
+      <td><b>${esc(s.id)}</b><br><small style="color:var(--muted)">${new Date(s.ts).toLocaleString("th-TH")}</small></td>
+      <td>${esc([v.pre_th,v.fname_th,v.chaya,v.lname_th].filter(Boolean).join(" "))}<br>
+          <small style="color:var(--muted)">${esc([v.name_en,v.surname].filter(Boolean).join(" "))}</small></td>
+      <td>${esc(v.ed_level||"")}<br><small style="color:var(--muted)">${esc(v.ed_inst||"")}</small></td>
+      <td>${esc(v.c_tel||v.r_tel||"")}<br><small style="color:var(--muted)">${esc(v.c_email||v.r_email||"")}</small></td>
+      <td>${s.synced?`✅ ซิงก์แล้ว${s.folder?`<br><a href="${esc(s.folder)}" target="_blank">📁 ไฟล์</a>`:""}`:(CFG.api?"⏳ รอซิงก์":"— เครื่องนี้")}</td>
+      <td style="white-space:nowrap">
+        <button class="btn sm" data-open="${esc(s.id)}">เปิด/แก้ไข</button>
+        <button class="btn sm" data-dl="${esc(s.id)}">JSON</button>
+        <button class="btn sm danger" data-rm="${esc(s.id)}">ลบ</button></td></tr>`;
+  }).join("");
+  openModal(`ใบสมัครในเครื่องนี้ (${SUBS.length})`, `<p class="hint" style="margin-top:0">รายการนี้คือใบที่กรอกจากเบราว์เซอร์เครื่องนี้เท่านั้น — ใบสมัครของทุกคนอยู่ใน Google Sheet</p>
+    <table class="tbl">
+    <thead><tr><th>รหัส / วันที่</th><th>ชื่อผู้สมัคร</th><th>วุฒิที่ใช้สมัคร</th><th>ติดต่อ</th><th>Google Sheets</th><th>จัดการ</th></tr></thead>
+    <tbody>${rows}</tbody></table>`);
+  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{
+    const r=SUBS.find(s=>s.id===b.dataset.open);
+    clearForm(); apply(r.values); FILES=JSON.parse(JSON.stringify(r.files||{photo:"",sign:"",groups:{}}));
+    normalizeFiles(); paintPhoto(); paintSign(); paintAttach();
+    closeModal(); window.scrollTo({top:0,behavior:"smooth"});
+    EDITING_ID=r.id; showEditingBar();
+    toast("โหลดใบสมัคร "+r.id+" เข้าฟอร์มแล้ว — แก้ไขได้ทุกช่อง");
+  });
+  document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>downloadOne(b.dataset.dl));
+  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{
+    if(!confirm("ลบใบสมัครนี้ออกจากเครื่องนี้? (ไม่ลบในชีต)")) return;
+    SUBS=SUBS.filter(s=>s.id!==b.dataset.rm); save(K.subs,SUBS); showSubs(); applyAdmin();
+  });
+}
+let EDITING_ID=null;
+function showEditingBar(){
+  let bar=document.getElementById("editBar");
+  if(!bar){
+    bar=document.createElement("div"); bar.id="editBar"; bar.className="adminbar noprint";
+    bar.style.display="flex";
+    document.querySelector(".hero").appendChild(bar);
+  }
+  bar.innerHTML=`<b>กำลังแก้ไขใบสมัคร:</b> ${esc(EDITING_ID)}
+    <button class="btn sm primary" id="btnSaveEdit">💾 บันทึกการแก้ไข</button>
+    <button class="btn sm ghost" id="btnCancelEdit">ยกเลิก</button>`;
+  document.getElementById("btnSaveEdit").onclick=()=>{
+    const r=SUBS.find(s=>s.id===EDITING_ID); if(!r) return;
+    r.values=collect(); r.edited=new Date().toISOString();
+    r.files={ photo:FILES.photo, sign:FILES.sign, attach:flatFiles(), groups:JSON.parse(JSON.stringify(FILES.groups||{})) };
+    save(K.subs,SUBS); toast("บันทึกการแก้ไขแล้ว");
+  };
+  document.getElementById("btnCancelEdit").onclick=()=>{ EDITING_ID=null; bar.remove(); clearForm(); };
+}
+
+/* ---------- init & events ---------- */
+renderForm();
+paintLogo(); paintPhoto(); paintSign(); paintAttach();
+paintDesc();
+apply(load(K.draft,null));
+applyAdmin(); applyLang();
+pullConfig();   // ดึงโลโก้/ข้อความ/รายละเอียดหลักสูตรชุดล่าสุดจากเซิร์ฟเวอร์
+
+let descOpen=true;
+document.getElementById("btnToggleDesc").onclick=e=>{
+  descOpen=!descOpen;
+  if(descOpen){ applyLang(); } else { document.getElementById("descTh").style.display="none"; document.getElementById("descEn").style.display="none"; }
+  e.target.textContent = descOpen?"ย่อ / Collapse":"ขยาย / Expand";
+};
+document.getElementById("btnLang").onclick=()=>{ LANG = LANG==="both"?"th":(LANG==="th"?"en":"both"); applyLang(); };
+
+document.getElementById("btnAdmin").onclick=async()=>{
+  if(isAdmin()){ showSubs(); return; }
+  const p=prompt("ใส่รหัสผ่านแอดมิน / Admin password:");
+  if(p===null || !p.trim()) return;
+  toast("กำลังตรวจสอบรหัส…");
+  try{
+    const j=await apiCall({action:"auth", key:p.trim()});
+    if(j && j.ok){ setAdmin(p.trim()); applyAdmin(); pullConfig(); toast("เข้าสู่โหมดแอดมินแล้ว / Admin mode on"); }
+    else toast(j && /ยังไม่ได้ตั้ง/.test(j.error||"") ? j.error : "รหัสผ่านไม่ถูกต้อง / Wrong password");
+  }catch(e){ toast("เชื่อมต่อระบบไม่ได้ — การเข้าโหมดแอดมินต้องออนไลน์"); }
+};
+document.getElementById("btnLogout").onclick=()=>{ setAdmin(""); EDIT_LABELS=false; applyAdmin(); toast("ออกจากโหมดแอดมินแล้ว"); };
+document.getElementById("btnEditLabels").onclick=e=>{
+  EDIT_LABELS=!EDIT_LABELS; bindLabelEditing();
+  e.target.textContent = EDIT_LABELS ? "✔️ เสร็จสิ้นการแก้ข้อความ" : "✏️ แก้ไขข้อความทุกช่อง";
+  toast(EDIT_LABELS ? "คลิกที่ข้อความใด ๆ เพื่อแก้ไข แล้วคลิกนอกช่องเพื่อบันทึก" : "บันทึกข้อความแล้ว");
+};
+document.getElementById("btnResetLabels").onclick=()=>{
+  if(!confirm("คืนค่าข้อความทั้งหมดเป็นต้นฉบับ?")) return;
+  CFG.labels={}; saveCfg(); setTimeout(()=>location.reload(),1800);
+};
+document.getElementById("btnSubs").onclick=showSubs;
+document.getElementById("btnApi").onclick=apiSettings;
+document.getElementById("btnSync").onclick=syncPending;
+document.getElementById("btnShare").onclick=shareLink;
+document.getElementById("btnExportAll").onclick=()=>downloadJSON({cfg:CFG,subs:SUBS},"mcu-admission-backup.json");
+document.getElementById("btnExportCsv").onclick=exportCsv;
+document.getElementById("btnImport").onclick=()=>document.getElementById("importInput").click();
+document.getElementById("importInput").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{
+      const d=JSON.parse(r.result);
+      if(d.cfg){ CFG=d.cfg; CFG.labels=CFG.labels||{}; CFG.extra=CFG.extra||{}; delete CFG.apiKey; save(K.cfg,CFG); }
+      if(Array.isArray(d.subs)){ SUBS=d.subs; save(K.subs,SUBS); }
+      toast("นำเข้าข้อมูลสำเร็จ"); setTimeout(()=>location.reload(),700);
+    }catch(err){ toast("ไฟล์ไม่ถูกต้อง"); } };
+  r.readAsText(f); e.target.value="";
+};
+document.getElementById("btnEditDesc").onclick=()=>{
+  openModal("แก้ไขรายละเอียดหลักสูตร / Edit program details", `
+    <p class="hint">ใส่ข้อความธรรมดาหรือ HTML ก็ได้ — ใช้คลาส <code>prog / cards / card / chips / chip / hl / split</code> เพื่อให้หน้าตาเข้าชุดกับดีไซน์
+    &nbsp;|&nbsp; You may use plain text or HTML.</p>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <button class="btn sm primary" id="tabTh">🇹🇭 ภาษาไทย</button>
+      <button class="btn sm" id="tabEn">🇬🇧 English</button>
+    </div>
+    <textarea id="descEditTh" rows="18" style="min-height:340px;font-family:ui-monospace,Consolas,monospace;font-size:13px">${esc(CFG.desc||DEFAULT_DESC_TH)}</textarea>
+    <textarea id="descEditEn" rows="18" style="min-height:340px;display:none;font-family:ui-monospace,Consolas,monospace;font-size:13px">${esc(CFG.descEn||DEFAULT_DESC_EN)}</textarea>
+    <div style="margin-top:12px;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">
+      <button class="btn sm danger" id="descReset">↺ คืนค่าเนื้อหาเริ่มต้นทั้งสองภาษา</button>
+      <span style="display:flex;gap:8px">
+        <button class="btn ghost" id="descCancel">ยกเลิก</button>
+        <button class="btn primary" id="descSave">บันทึก</button></span></div>`);
+  const ta=id=>document.getElementById(id);
+  const swap=th=>{ ta("descEditTh").style.display=th?"":"none"; ta("descEditEn").style.display=th?"none":"";
+    ta("tabTh").classList.toggle("primary",th); ta("tabEn").classList.toggle("primary",!th); };
+  ta("tabTh").onclick=()=>swap(true); ta("tabEn").onclick=()=>swap(false);
+  ta("descCancel").onclick=closeModal;
+  ta("descReset").onclick=()=>{ ta("descEditTh").value=DEFAULT_DESC_TH; ta("descEditEn").value=DEFAULT_DESC_EN; };
+  ta("descSave").onclick=()=>{
+    CFG.desc=ta("descEditTh").value; CFG.descEn=ta("descEditEn").value; saveCfg();
+    paintDesc(); closeModal(); toast("บันทึกรายละเอียดหลักสูตรแล้ว / Saved");
+  };
 };
 
-// ── คำนวณอายุ / พรรษา, ที่อยู่เดียวกัน ──
-function beNow(){ return new Date().getFullYear()+543; }
-form.elements.dobYear.addEventListener('change', function(){
-  var y = parseInt(this.value,10); if (y>2400 && !form.elements.age.value) form.elements.age.value = beNow()-y;
-});
-form.elements.ordYear.addEventListener('change', function(){
-  var y = parseInt(this.value,10); if (y>2400 && !form.elements.vassa.value) form.elements.vassa.value = Math.max(0, beNow()-y);
-});
-$('sameAddr').addEventListener('change', function(){
-  if (!this.checked) return;
-  ['no','moo','village','soi','road','subdistrict','district','province','zip','phone','fax','email'].forEach(function(s){
-    if (form.elements['reg_'+s].value) form.elements['cur_'+s].value = form.elements['reg_'+s].value;
-  });
-  saveDraft();
-});
+/* logo & photo */
+const logoInput=document.getElementById("logoInput");
+document.getElementById("logoBox").onclick=()=>{ if(!isAdmin()) return toast("เฉพาะแอดมินเท่านั้น / Admin only"); logoInput.click(); };
+logoInput.onchange=e=>{ const f=e.target.files[0]; if(!f) return;
+  shrink(f,512,d=>{ CFG.logo=d; saveCfg(); paintLogo(); toast("อัปโหลดโลโก้แล้ว"); }); e.target.value=""; };
+document.querySelector('[data-act="logo-up"]').onclick=()=>logoInput.click();
+document.querySelector('[data-act="logo-del"]').onclick=()=>{ CFG.logo=""; saveCfg(); paintLogo(); };
 
-// ── ไฟล์แนบ ──
-var maxBytes = (C.MAX_TOTAL_MB||15)*1024*1024;
-function fmt(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.ceil(n/1024)+' KB';}
-$('photo').addEventListener('change', function(){
-  var f = this.files[0], img = $('photoPrev');
-  if (f) { img.src = URL.createObjectURL(f); img.style.display='block'; } else img.style.display='none';
-  this.classList.remove('invalid');
+const photoInput=document.getElementById("photoInput");
+document.getElementById("photoBox").onclick=()=>photoInput.click();
+photoInput.onchange=e=>{ const f=e.target.files[0]; if(!f) return;
+  shrink(f,700,d=>{ FILES.photo=d; paintPhoto(); }); e.target.value=""; };
+
+const signInput=document.getElementById("signInput");
+document.getElementById("signDrop").onclick=()=>signInput.click();
+signInput.onchange=e=>{ const f=e.target.files[0]; if(!f) return;
+  shrink(f,700,d=>{ FILES.sign=d; paintSign(); }); e.target.value=""; };
+
+/* actions */
+document.getElementById("btnSubmit").onclick=submitForm;
+document.getElementById("btnSaveDraft").onclick=()=>{ if(save(K.draft,collect())) toast("บันทึกร่างในเครื่องแล้ว / Draft saved"); };
+document.getElementById("btnPrint").onclick=()=>openPrintView();
+document.getElementById("btnExportOne").onclick=()=>downloadJSON({values:collect(),files:FILES},"my-application.json");
+document.getElementById("btnClear").onclick=()=>{ if(confirm("ล้างข้อมูลทั้งหมดในฟอร์ม?")){ clearForm(); try{ localStorage.removeItem(K.draft); }catch(e){} toast("ล้างฟอร์มแล้ว"); } };
+document.getElementById("mClose").onclick=closeModal;
+document.getElementById("mask").onclick=e=>{ if(e.target.id==="mask") closeModal(); };
+
+/* autosave draft */
+let sv; document.addEventListener("input", e=>{
+  if(EDIT_LABELS || !e.target.dataset || !e.target.dataset.k) return;
+  clearTimeout(sv); sv=setTimeout(()=>save(K.draft,collect()),1200);
 });
-$('docs').addEventListener('change', function(){
-  $('docsList').innerHTML = [].map.call(this.files, function(f){return esc(f.name)+' ('+fmt(f.size)+')';}).join('<br>');
-});
-function readFile(file, kind){
-  return new Promise(function(res, rej){
-    var r = new FileReader();
-    r.onload = function(){ res({kind:kind, name:file.name, mime:file.type, data:String(r.result).split(',')[1]}); };
-    r.onerror = function(){ rej(new Error('อ่านไฟล์ '+file.name+' ไม่ได้')); };
-    r.readAsDataURL(file);
-  });
-}
-
-// ── ตรวจและส่ง ──
-function updateToc(){
-  var links = $('toc').querySelectorAll('a');
-  tocItems.forEach(function(s,i){
-    var req = (s.fields||[]).filter(function(f){return f.req;});
-    var done = req.length ? req.every(function(f){return (form.elements[f.k].value||'').trim();}) : false;
-    links[i].classList.toggle('done', done);
-  });
-}
-updateToc();
-
-function validate(fields){
-  var bad = [];
-  KEYS.forEach(function(f){ if (f.req && !fields[f.k]) bad.push(form.elements[f.k]); });
-  if (fields.cur_email && !/^\S+@\S+\.\S+$/.test(fields.cur_email)) bad.push(form.elements.cur_email);
-  if (fields.dobYear && !/^25\d\d$/.test(fields.dobYear)) bad.push(form.elements.dobYear);
-  if (fields.idNumber && /^\d+$/.test(fields.idNumber) && fields.idNumber.length!==13) bad.push(form.elements.idNumber);
-  if (!$('photo').files[0]) bad.push($('photo'));
-  if (!$('declaration').checked) bad.push($('declaration'));
-  bad.forEach(function(el){ el.classList.add('invalid'); });
-  return bad;
-}
-
-form.addEventListener('submit', function(e){
-  e.preventDefault();
-  var fields = readFields();
-  var bad = validate(fields);
-  if (bad.length) {
-    $('status').textContent = 'กรุณากรอกช่องที่มีกรอบสีแดงให้ครบถ้วน ('+bad.length+' ช่อง)';
-    bad[0].scrollIntoView({behavior:'smooth',block:'center'}); bad[0].focus && bad[0].focus();
-    return;
-  }
-  if (!C.APPS_SCRIPT_URL) { $('status').textContent = 'ยังส่งไม่ได้: ระบบยังไม่ได้เชื่อมต่อฐานข้อมูล'; return; }
-  var files = [{f:$('photo').files[0],k:'photo'}].concat([].map.call($('docs').files,function(f){return {f:f,k:'doc'};}));
-  var total = files.reduce(function(s,x){return s+x.f.size;},0);
-  if (total > maxBytes) { $('status').textContent = 'ไฟล์แนบรวม '+fmt(total)+' เกินกำหนด '+(C.MAX_TOTAL_MB||15)+' MB'; return; }
-
-  fields.declaration = 'ยอมรับคำรับรอง ('+new Date().toLocaleString('th-TH')+')';
-  var btn = $('submitBtn'); btn.disabled = true; $('status').textContent = 'กำลังอัปโหลดและบันทึก… โปรดอย่าปิดหน้านี้';
-  Promise.all(files.map(function(x){return readFile(x.f,x.k);}))
-    .then(function(enc){
-      return fetch(C.APPS_SCRIPT_URL, {method:'POST', body: JSON.stringify({fields:fields, files:enc, website:form.elements.website.value})});
-    })
-    .then(function(r){ return r.json(); })
-    .then(function(res){
-      if (!res.ok) throw new Error(res.error||'บันทึกไม่สำเร็จ');
-      try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
-      showResult(res.applicantId, fields);
-    })
-    .catch(function(err){
-      btn.disabled = false;
-      $('status').innerHTML = '<span style="color:var(--err)">ส่งไม่สำเร็จ: '+esc(err.message)+' — ข้อมูลที่กรอกยังอยู่ ลองส่งใหม่อีกครั้ง</span>';
-    });
-});
-
-function showResult(id, fields){
-  form.style.display='none'; $('toc').style.display='none'; $('topNotice').innerHTML='';
-  $('result').style.display='block'; $('resId').textContent = id; $('resEmail').textContent = fields.cur_email;
-  var rows = [['เลขประจำตัวสอบ', id]];
-  SECTIONS.forEach(function(s){ s.fields.forEach(function(f){ if (f.k && fields[f.k]) rows.push([f.label || s.title, fields[f.k]]); }); });
-  $('summary').innerHTML = '<h3>สรุปใบสมัคร — '+esc(fields.prefixTh+fields.firstNameTh+' '+fields.lastNameTh)+'</h3><table>'+
-    rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table>';
-  window.scrollTo(0,0);
-}
-})();
+window.downloadOne=downloadOne; window.openPrintView=openPrintView; window.closeModal=closeModal;
 </script>
 </body>
 </html>
